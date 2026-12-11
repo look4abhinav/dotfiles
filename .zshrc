@@ -85,6 +85,19 @@ chpwd() {
     fi
 }
 
+up() {
+    emulate -L zsh
+    if command -v paru >/dev/null 2>&1; then
+        paru -Syu --noconfirm
+    else
+        sudo pacman -Syu --noconfirm
+    fi
+
+    command -v uv >/dev/null 2>&1 || return 0
+    UV_NO_MODIFY_PATH=1 uv self update
+    uv tool upgrade --all
+}
+
 # =============================================================================
 # 8. HISTORY SETTINGS
 # =============================================================================
@@ -108,8 +121,6 @@ zstyle ':fzf-tab:complete:__zoxide_z:*' fzf-preview 'eza -alh $realpath'
 alias nv='nvim'
 alias c='clear'
 alias ls='eza -alh'
-command -v paru >/dev/null && alias up='paru -Syu' || alias up='sudo pacman -Syu'
-alias upy='UV_NO_MODIFY_PATH=1 uv self update; uv tool upgrade --all'
 alias showpath='print -l -- ${(s/:/)PATH}'
 alias zrc='nv ~/.zshrc; source ~/.zshrc'
 alias dps='docker ps --format "table {{.Names}}\t{{.Status}}\t{{.Ports}}"'
