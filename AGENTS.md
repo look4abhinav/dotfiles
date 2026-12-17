@@ -2,6 +2,11 @@
 
 These are global default instructions across all projects. If a project root or subdirectory contains its own `AGENTS.md`, project-specific rules and commands take precedence over these defaults.
 
+## 0. Temporary Files, Logs & One-Off Artifacts (CRITICAL)
+* **Everything temporary goes under `/tmp/opencode`:** All logs, temporary files, caches, helper scripts, notes, downloaded references, and any other artifact created for a one-off task MUST live under `/tmp/opencode/`. Never write them to `$HOME`, the working directory, or any other persistent location.
+* **Persistent files require explicit approval:** Only create or modify files outside `/tmp/opencode/` when they are the actual deliverable the user asked for, or when the user explicitly asks for a permanent location.
+* **Clean up:** Delete temporary artifacts when the task is done, especially anything containing credentials or personal data.
+
 ## 1. Orchestration & Sub-Agent Workflow (CRITICAL)
 * **Main Chat is for Orchestration:** Treat the primary chat session as a high-level control plane and discussion thread. Keep your responses in the main chat concise so I can converse with you while work happens.
 * **Default to Sub-Agents for Heavy Lifting:** Do not pollute the main context window with deep codebase searches, multi-file refactoring, or long test/debug loops. Proactively delegate these to targeted sub-agents:
