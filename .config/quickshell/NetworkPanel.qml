@@ -97,12 +97,12 @@ PanelWindow {
             return "Connected";
         return root.wiredConnected ? "Disconnected · Ethernet connected" : "Disconnected";
     }
-    readonly property string headerGlyph: root.wifiConnected ? "\uf0928" : root.wifiReady ? "\uf1eb" : "\uf092e"
+    readonly property string headerGlyph: root.wifiConnected ? "\u{f0928}" : root.wifiReady ? "\uf1eb" : "\u{f092e}"
     readonly property color headerColor: root.wifiConnected ? Theme.good : root.wifiReady ? Theme.highlight : Theme.bad
 
     readonly property string emptyGlyph: {
         if (!root.wifi || !Networking.wifiHardwareEnabled || !Networking.wifiEnabled)
-            return "\uf092e";
+            return "\u{f092e}";
         return "\uf1eb";
     }
     readonly property string emptyTitle: {
@@ -606,7 +606,7 @@ PanelWindow {
 
                     Text {
                         anchors.verticalCenter: parent.verticalCenter
-                        text: "\uf0201"
+                        text: "\u{f0201}"
                         color: Theme.good
                         font.family: Theme.fontFamily
                         font.pixelSize: 11

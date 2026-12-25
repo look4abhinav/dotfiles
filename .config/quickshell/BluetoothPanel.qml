@@ -75,8 +75,8 @@ PanelWindow {
     readonly property bool discovering: root.adapter !== null && root.adapter.discovering
     readonly property bool emptySpinner: root.emptyScanning || root.adapterBusy
 
-    readonly property string headerGlyph: !root.powered ? "\uf00b2"
-        : root.connectedDevices.length > 0 ? "\uf00af" : "\uf294"
+    readonly property string headerGlyph: !root.powered ? "\u{f00b2}"
+        : root.connectedDevices.length > 0 ? "\u{f00af}" : "\uf294"
     readonly property color headerColor: root.connectedDevices.length > 0 && root.powered
         ? Theme.good : root.powered ? Theme.highlight : Theme.bad
     readonly property string headerSubtitle: {
@@ -104,7 +104,7 @@ PanelWindow {
         if (!root.adapter || root.adapter.state === BluetoothAdapterState.Blocked)
             return "\uf294";
         if (!root.powered)
-            return "\uf00b2";
+            return "\u{f00b2}";
         return "\uf294";
     }
     readonly property string emptyTitle: {
