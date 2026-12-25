@@ -10,8 +10,8 @@ The following configurations are tracked in this repository:
 - **Terminal:** `ghostty` configured with Catppuccin and proper font settings.
 - **Editor:** `neovim` (Lazy-based config).
 - **Window Manager:** `hyprland` (Wayland compositor) with `hypridle`/`hyprlock` (idle & lock) and Waypaper driving `hyprpaper` for wallpapers.
-- **Hyprland scripts:** the repo ships only the generic ones under `~/.config/hypr/scripts/` (`clipboard.sh`, `screenshot.sh`, `sys_info.sh`, `wifi-menu.sh`). Personal scripts such as the voice dictation and the dock hook live untracked in `~/.config/hypr/custom/`; the Super+R dictation bind and the kanshi dock hooks expect them there, so add your own.
-- **Status Bar:** `quickshell` bar (QML, `~/.config/quickshell`) with frosted-glass blur through the `quickshell` layer namespace. Requires `quickshell`, `upower`, and `brightnessctl` for brightness writes. Click actions expect `ghostty`, `pavucontrol`, `bluetui`, `btop`, `htop`, `wlogout`, NetworkManager, and `~/.config/hypr/scripts/wifi-menu.sh` to be available.
+- **Hyprland scripts:** the repo ships only the generic ones under `~/.config/hypr/scripts/` (`clipboard.sh`, `screenshot.sh`, `sys_info.sh`). Personal scripts such as the voice dictation and the dock hook live untracked in `~/.config/hypr/custom/`; the Super+R dictation bind and the kanshi dock hooks expect them there, so add your own.
+- **Status Bar:** `quickshell` bar (QML, `~/.config/quickshell`) with frosted-glass blur through the `quickshell` layer namespace. Requires `quickshell`, `upower`, and `brightnessctl` for brightness writes. Click actions expect `ghostty`, `pavucontrol`, `btop`, `htop`, `wlogout`, NetworkManager, and BlueZ to be available. Wi-Fi and Bluetooth open native glass popups in the bar instead of terminal tools.
 - **Notifications & Menus:** `mako` (notifications), `fuzzel` (app launcher), and `wlogout` (logout menu).
 - **Agent Workspaces:** `herdr` (terminal workspace manager for AI coding agents) with a tracked `config.toml`.
 - **System Monitors:** `htop` (custom layout).

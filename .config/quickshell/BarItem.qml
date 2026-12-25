@@ -29,6 +29,10 @@ Item {
         height: root.pillHeight
         anchors.verticalCenter: parent.verticalCenter
         hoverEnabled: true
+        onPressed: {
+            if (PanelState.open !== "" && PanelState.owner !== root)
+                PanelState.reset();
+        }
         onClicked: root.clicked()
         onWheel: w => root.wheeled(w.angleDelta.y)
     }

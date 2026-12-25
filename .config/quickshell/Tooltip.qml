@@ -10,6 +10,7 @@ PanelWindow {
     required property Item target
 
     property string html: ""
+    property bool suppressed: false
 
     anchors {
         top: true
@@ -18,7 +19,7 @@ PanelWindow {
     margins.top: 44
     exclusiveZone: -1
     color: "transparent"
-    visible: root.target !== null && root.target.containsMouse
+    visible: !root.suppressed && root.target !== null && root.target.containsMouse
 
     // mapToItem() results are not tracked by bindings, so reposition
     // imperatively each time the tooltip is shown.

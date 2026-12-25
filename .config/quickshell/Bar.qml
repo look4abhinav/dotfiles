@@ -29,6 +29,13 @@ PanelWindow {
     Item {
         anchors.fill: parent
 
+        // Clicking empty bar space dismisses the Wi-Fi / Bluetooth popup.
+        MouseArea {
+            anchors.fill: parent
+            enabled: PanelState.open !== ""
+            onClicked: PanelState.reset()
+        }
+
         Row {
             anchors.left: parent.left
             anchors.verticalCenter: parent.verticalCenter

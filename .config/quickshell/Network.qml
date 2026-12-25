@@ -11,6 +11,10 @@ BarItem {
         ? wifi.networks.values.find(n => n.connected)
         : null
     readonly property bool connected: (wifi && wifi.connected) || (wired && wired.connected)
+    readonly property bool panelOpen: PanelState.isOpen("wifi", root)
+
+    pillColor: root.panelOpen ? Qt.rgba(0.2, 0.8, 1, 0.14)
+        : root.containsMouse ? Theme.pillHover : Theme.pillBg
 
     content: Text {
         text: root.wired && root.wired.connected ? "\u{f0201}"
@@ -21,12 +25,11 @@ BarItem {
         font.pixelSize: Theme.fontSize
     }
 
-    onClicked: Quickshell.execDetached([
-        Quickshell.env("HOME") + "/.config/hypr/scripts/wifi-menu.sh",
-    ])
+    onClicked: PanelState.toggle("wifi", root)
 
     Tooltip {
         target: root.hoverItem
+        suppressed: root.panelOpen
         html: {
             if (root.wired && root.wired.connected)
                 return `${Theme.escapeHtml(root.wired.name)}  <span style="color:${Theme.good}">Connected</span>`;
@@ -39,5 +42,9 @@ BarItem {
                 return `<span style="color:${Theme.bad}">Wi-Fi Disabled</span>`;
             return `<span style="color:${Theme.bad}">Disconnected</span>`;
         }
+    }
+
+    NetworkPanel {
+        owner: root
     }
 }
