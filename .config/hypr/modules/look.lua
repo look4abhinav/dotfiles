@@ -2,9 +2,9 @@
 
 hl.config({
     general = {
-        gaps_in = 1,
-        gaps_out = 1,
-        border_size = 0,
+        gaps_in = 0,
+        gaps_out = 0,
+        border_size = 1,
         snap = {
             enabled = true,
             window_gap = 2,
