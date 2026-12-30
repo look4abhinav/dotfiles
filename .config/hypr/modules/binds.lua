@@ -29,6 +29,7 @@ hl.bind(mainMod .. " + P", hl.dsp.exec_cmd(browser .. " --private-window"))
 hl.bind(mainMod .. " + Space", hl.dsp.exec_cmd(menu))
 hl.bind(mainMod .. " + SHIFT + P", hl.dsp.exec_cmd(powerMenu))
 hl.bind(mainMod .. " + W", hl.dsp.exec_cmd(wallpaper))
+hl.bind(mainMod .. " + SHIFT + H", hl.dsp.exec_cmd("~/.local/bin/herdr-app"))
 hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen())
 
 -- Move focus (vim keys and arrows)
