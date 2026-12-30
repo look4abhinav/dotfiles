@@ -85,6 +85,31 @@ Item {
                 note: Tr.t("of new")
             }
 
+            RowLayout {
+                Layout.fillWidth: true
+                spacing: 10
+
+                Text {
+                    text: IdleService.keepAwake ? "󰅶" : "󰾪"
+                    font.family: Theme.fontMono
+                    font.pixelSize: Theme.fontSizeMedium
+                    color: IdleService.keepAwake ? Theme.accent : Theme.textMuted
+                }
+
+                Text {
+                    Layout.fillWidth: true
+                    text: Tr.t("Stay awake")
+                    font.family: Theme.fontFamily
+                    font.pixelSize: Theme.fontSizeSmall
+                    color: Theme.text
+                }
+
+                ToggleSwitch {
+                    checked: IdleService.keepAwake
+                    onToggled: checked => IdleService.keepAwake = checked
+                }
+            }
+
             // Only where power-profiles-daemon answers.
             SegmentedControl {
                 visible: SystemService.powerAvailable
