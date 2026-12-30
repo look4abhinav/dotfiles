@@ -1,13 +1,21 @@
--- Hyprland Lua configuration. Entry point only loads modules, each file
--- in modules/ owns one section. hyprland-gui.lua is managed by HyprMod.
+-- Hyprland Lua configuration. Entry point loads modules in order; each module
+-- can be extended via untracked ~/.config/hypr/custom/<module>.lua.
 
-require("modules.monitors") -- display outputs
-require("modules.env") -- environment variables
-require("modules.autostart") -- programs started with the session
-require("modules.input") -- keyboard, touchpad, gestures
-require("modules.look") -- general UI, decoration, animations
-require("modules.rules") -- layer rules
-require("modules.binds") -- keybindings
+local function load(name)
+    require("modules." .. name)
+    if package.searchpath("custom." .. name, package.path) then
+        require("custom." .. name)
+    end
+end
+
+load("monitors")
+load("env")
+load("autostart")
+load("look")
+load("animations")
+load("input")
+load("rules")
+load("binds")
 
 -- HyprMod managed settings
 require("hyprland-gui")

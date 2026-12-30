@@ -6,7 +6,9 @@
 \.env$
 \.env\..*$
 README\.md$
-\.ruff_cache/
+^/scripts($|/)
+^/system($|/)
+^/\.ruff_cache($|/)
 __pycache__/
 \.py[co]$
 \.cache$

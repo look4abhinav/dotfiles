@@ -8,6 +8,7 @@ window-title-font-family = JetBrains Mono
 background-opacity = 0.88
 background-blur = 20
 theme = Catppuccin Mocha
+config-file = ?~/.local/state/quickshell/ghostty-palette.conf
 bold-is-bright = true
 cursor-style = bar
 font-size = 12
