@@ -112,6 +112,7 @@ COMMANDS = {
     "theme": {
         "list": ("theme", "list", [], [], "the palettes, and which is on"),
         "set": ("theme", "set", ["id"], [], "change the palette; adaptive follows the wallpaper"),
+        "custom": ("theme", "custom", ["colour"], [], "build a palette around a colour, e.g. #ff8800"),
     },
     "wallpaper": {
         "set": ("wallpaper", "set", ["path"], [], "change the wallpaper, and the palette with it"),

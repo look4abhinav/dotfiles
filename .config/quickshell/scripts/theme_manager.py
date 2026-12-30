@@ -4372,9 +4372,8 @@ def pick_accent(swatches):
     return max(colorful, key=lambda c: c["sat"]) if colorful else NEUTRAL_ACCENT
 
 
-def build_palette(image_path):
-    """Derive a full UI palette from the wallpaper's dominant accent."""
-    accent = pick_accent(sample_colors(image_path))
+def palette_from_accent(accent):
+    """Build the full UI palette around one accent colour."""
     red, green, blue = accent["r"], accent["g"], accent["b"]
 
     # Surfaces are near-black, tinted just enough to feel related to the accent.
@@ -4398,6 +4397,31 @@ def build_palette(image_path):
         "yellow": "#f9e2af",
         "blue": "#89b4fa",
     }
+
+
+def normalize_accent(value):
+    """`#abc`, `abc` or `#aabbcc` as `#AABBCC`, or None when it is not a hex."""
+    text = str(value or "").strip()
+    if not text.startswith("#"):
+        text = "#" + text
+    if re.fullmatch(r"#[0-9A-Fa-f]{3}", text):
+        text = "#" + "".join(channel * 2 for channel in text[1:])
+    if not re.fullmatch(r"#[0-9A-Fa-f]{6}", text):
+        return None
+    return text.upper()
+
+
+def accent_from_hex(value):
+    normalized = normalize_accent(value)
+    if normalized is None:
+        return None
+    red, green, blue = hex_to_rgb(normalized)
+    return {"hex": normalized, "r": red, "g": green, "b": blue}
+
+
+def build_palette(image_path):
+    """Derive a full UI palette from the wallpaper's dominant accent."""
+    return palette_from_accent(pick_accent(sample_colors(image_path)))
 
 
 def extract_colors(image_path):
@@ -4596,10 +4620,27 @@ def restore_wallpaper():
     return 0
 
 
-def set_theme(theme_id):
+def custom_palette(accent):
+    """The palette for a chosen accent, or None if it is not a hex colour."""
+    colour = accent_from_hex(accent)
+    return palette_from_accent(colour) if colour else None
+
+
+def set_theme(theme_id, accent=None):
     state = load_state()
+    if theme_id == "custom":
+        if accent is None:
+            accent = state.get("customAccent")
+        normalized = normalize_accent(accent)
+        if normalized is None:
+            return None
+        state["activeTheme"] = "custom"
+        state["customAccent"] = normalized
+        save_state(state)
+        return palette_from_accent(accent_from_hex(normalized))
     state["activeTheme"] = theme_id
     save_state(state)
+    return None
 
 
 # The exit status of an `apply-*` for a program switched off in
@@ -4642,7 +4683,7 @@ def main():
     actions = (
         "list-wallpapers | list-animated | get-current | get-state | "
         "set-wallpaper <path> [transition] | "
-        "restore | extract-colors [path] | set-theme <id> | "
+        "restore | extract-colors [path] | set-theme <id> [colour] | "
         "push-terminal-palette <json> | push-terminal-font <family> | "
         "apply-vscodium [json] | apply-nautilus | apply-vesktop"
     )
@@ -4663,6 +4704,10 @@ def main():
         state = load_state()
         state["currentWallpaper"] = get_current_wallpaper()
         state["currentMotion"] = get_current_motion()
+        if state.get("customAccent"):
+            colors = custom_palette(state["customAccent"])
+            if colors:
+                state["customColors"] = colors
         print(json.dumps(state))
     elif action == "extract-colors":
         print(json.dumps(extract_colors(argument or get_current_wallpaper())))
@@ -4672,7 +4717,17 @@ def main():
     elif action == "restore":
         sys.exit(restore_wallpaper())
     elif action == "set-theme" and argument:
-        set_theme(argument)
+        if argument == "custom":
+            if len(sys.argv) < 4:
+                sys.stderr.write("set-theme custom needs a colour, e.g. #ff8800\n")
+                sys.exit(1)
+            palette = set_theme("custom", sys.argv[3])
+            if palette is None:
+                sys.stderr.write(f"Not a colour: {sys.argv[3]}\n")
+                sys.exit(1)
+            print(json.dumps(palette))
+        else:
+            set_theme(argument)
     elif action == "push-terminal-palette" and argument:
         push_palette(json.loads(argument))
     elif action == "push-terminal-font" and argument:

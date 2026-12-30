@@ -688,6 +688,16 @@ ShellRoot {
         }
     }
 
+    GlobalShortcut {
+        name: "themeColour"
+        description: "Pick a theme colour off the screen"
+        onPressed: {
+            const wasOpen = root.island?.expanded ?? false
+            root.island?.close()
+            PickerService.pick(wasOpen ? PickerService.settle : 0, "theme")
+        }
+    }
+
     // ── CAPTURE ─────────────────────────────────────────────────────────────
     //
     // `capture` opens the surface in its last mode; the others preset a shape

@@ -33,6 +33,9 @@ Singleton {
 
     readonly property bool picking: root.picker.running || root.launch.running
 
+    // What the next pick does: copy its hex, or build the theme from it.
+    property string purpose: "clipboard"
+
     readonly property Process probe: Process {
         command: ["sh", "-c", "command -v hyprpicker"]
         running: true
@@ -54,13 +57,14 @@ Singleton {
     }
 
     // Calling it again while the lens is up cancels the pick.
-    function pick(after: int): void {
+    function pick(after: int, purpose = "clipboard"): void {
         if (!root.available)
             return
         if (root.picking) {
             root.stop()
             return
         }
+        root.purpose = purpose
         root.launch.interval = after
         root.launch.restart()
     }
@@ -75,6 +79,11 @@ Singleton {
         const colour = (text ?? "").trim()
         if (!/^#[0-9a-fA-F]{6}$/.test(colour))
             return
+        if (root.purpose === "theme") {
+            if (ThemeService.setCustomTheme(colour))
+                OsdService.requested(root.icon, `${Tr.t("Theme colour")} · ${colour.toUpperCase()}`, -1)
+            return
+        }
         // As an argument, which wl-copy copies without a trailing newline.
         Quickshell.execDetached(["wl-copy", colour])
         OsdService.requested(root.icon, colour, -1)

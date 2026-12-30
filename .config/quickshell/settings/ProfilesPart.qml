@@ -63,6 +63,8 @@ Item {
         const fixed = palette !== "" && palette !== "adaptive" ? Palettes.byId(palette) : null
         if (fixed)
             parts.push(fixed.name)
+        else if (palette === "custom")
+            parts.push(Tr.t("Custom"))
         return parts.join(" · ")
     }
 

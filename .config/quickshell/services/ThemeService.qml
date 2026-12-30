@@ -23,6 +23,8 @@ QtObject {
 
     property string activeId: "adaptive"
     property var dynamicColors: null
+    property string customAccent: ""
+    property var customColors: null
 
     // The adaptive entry has no static colours: they come from the wallpaper.
     readonly property var adaptiveTheme: ({
@@ -33,8 +35,19 @@ QtObject {
         colors: null
     })
 
+    // Shown once a colour has been picked; its palette is built from the accent.
+    readonly property var customTheme: root.customColors ? ({
+        id: "custom",
+        name: "Custom",
+        badge: root.customAccent,
+        custom: true,
+        colors: root.customColors
+    }) : null
+
     // Built from Palettes so a palette is described exactly once.
-    readonly property var availableThemes: [root.adaptiveTheme].concat(Palettes.list)
+    readonly property var availableThemes: [root.adaptiveTheme]
+        .concat(root.customTheme ? [root.customTheme] : [])
+        .concat(Palettes.list)
 
     // The wallpaper colours once extracted, the current theme until then.
     readonly property var adaptiveSwatches: root.dynamicColors
@@ -51,8 +64,44 @@ QtObject {
             // and JSON.parse on half a document throws.
             onStreamFinished: {
                 const state = root.parseJson(text, "shell state")
-                if (state && state.activeTheme)
+                if (!state)
+                    return
+                if (state.customAccent)
+                    root.customAccent = state.customAccent
+                if (state.customColors)
+                    root.customColors = state.customColors
+                if (state.activeTheme)
                     root.setTheme(state.activeTheme, false)
+            }
+        }
+    }
+
+    // A picked colour is saved by the backend, which answers with its palette.
+    property string pendingAccent: ""
+
+    readonly property Process customProcess: Process {
+        stdout: StdioCollector {
+            onStreamFinished: {
+                const colors = root.parseJson(text, "custom colours")
+                if (!colors)
+                    return
+                root.customColors = colors
+                if (root.activeId === "custom") {
+                    Theme.apply(colors, "Custom")
+                    root.pushTerminal(colors)
+                }
+            }
+        }
+        onExited: exitCode => {
+            if (exitCode !== 0) {
+                if (root.activeId === "custom")
+                    root.setTheme("adaptive")
+                return
+            }
+            if (root.pendingAccent !== "") {
+                const accent = root.pendingAccent
+                root.pendingAccent = ""
+                root.setCustomTheme(accent)
             }
         }
     }
@@ -234,6 +283,8 @@ QtObject {
     function currentColors(): var {
         if (root.activeId === "adaptive")
             return root.dynamicColors
+        if (root.activeId === "custom")
+            return root.customColors
         return Palettes.byId(root.activeId)?.colors ?? null
     }
 
@@ -264,6 +315,34 @@ QtObject {
         root.extractProcess.running = true
     }
 
+    function normalizeAccent(value: string): string {
+        let text = String(value ?? "").trim()
+        if (!text.startsWith("#"))
+            text = "#" + text
+        if (/^#[0-9a-fA-F]{3}$/.test(text))
+            text = "#" + text.slice(1).split("").map(channel => channel + channel).join("")
+        return /^#[0-9a-fA-F]{6}$/.test(text) ? text.toUpperCase() : ""
+    }
+
+    // Build a palette around a colour and make it the active theme. The
+    // backend derives and saves the palette so the shell and the files written
+    // to other applications share one source.
+    function setCustomTheme(value: string): bool {
+        const accent = root.normalizeAccent(value)
+        if (accent === "")
+            return false
+        root.customAccent = accent
+        root.activeId = "custom"
+        Theme.activeId = "custom"
+        if (root.customProcess.running) {
+            root.pendingAccent = accent
+            return true
+        }
+        root.customProcess.command = [root.script, "set-theme", "custom", accent]
+        root.customProcess.running = true
+        return true
+    }
+
     function setTheme(themeId: string, persist = true): void {
         root.activeId = themeId
         Theme.activeId = themeId
@@ -274,6 +353,13 @@ QtObject {
                 root.pushTerminal(root.dynamicColors)
             } else {
                 root.reloadAdaptiveColors()
+            }
+        } else if (themeId === "custom") {
+            if (root.customColors) {
+                Theme.apply(root.customColors, "Custom")
+                root.pushTerminal(root.customColors)
+            } else {
+                console.warn("No custom colour has been picked yet")
             }
         } else {
             const palette = Palettes.byId(themeId)

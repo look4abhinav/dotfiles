@@ -520,6 +520,11 @@ bind(
     { description = "Shell · Pick a colour off the screen" }
 )
 bind(
+    mainMod .. " + ALT + C",
+    hl.dsp.global("quickshell:themeColour"),
+    { description = "Shell · Pick a theme colour off the screen" }
+)
+bind(
     mainMod .. " + SHIFT + S",
     hl.dsp.global("quickshell:capture"),
     { description = "Shell · Open the capture surface" }

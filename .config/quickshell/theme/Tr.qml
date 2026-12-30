@@ -874,6 +874,7 @@ QtObject {
             "This opens the island's appearance panel, where wallpapers and palettes are chosen together.":
                 "Esto abre el panel de apariencia de la isla, donde se eligen juntos fondos y paletas.",
             "Theme and wallpaper": "Tema y fondo",
+            "Theme colour": "Color del tema",
 
             "Transition": "Transición",
             "How the next wallpaper arrives over the last one.":

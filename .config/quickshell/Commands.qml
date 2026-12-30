@@ -509,6 +509,14 @@ Scope {
             ThemeService.setTheme(id)
             return root.ok({ palette: id })
         }
+
+        function custom(colour: string): string {
+            const accent = ThemeService.normalizeAccent(colour)
+            if (accent === "")
+                return root.fail(`not a colour: "${colour}" (try #ff8800)`)
+            ThemeService.setCustomTheme(accent)
+            return root.ok({ palette: "custom", accent: accent })
+        }
     }
 
     IpcHandler {
