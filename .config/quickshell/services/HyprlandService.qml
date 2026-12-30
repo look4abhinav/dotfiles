@@ -24,17 +24,17 @@ import Quickshell.Hyprland
 QtObject {
     id: root
 
-    // Each screen its own ten, or every screen the same ones.
+    // Each screen its own set, or every screen the same ones.
     readonly property bool perScreen: SettingsService.workspaceMode === "screen"
 
     // Slots always drawn, so the bar keeps a stable width. Per screen, a
-    // screen never reaches into the next one's ten.
+    // screen never reaches into the next one's set.
     readonly property int slots: Math.min(SettingsService.workspaceCount, root.maximum)
     readonly property int maximum: root.perScreen
         ? Math.min(SettingsService.workspaceMax, 10) : SettingsService.workspaceMax
 
-    // Per screen, the order the tens are dealt in: the main screen first, so
-    // it keeps 1–10 whatever else is plugged in, then the rest left to right.
+    // Per screen, the order the sets are dealt in: the main screen first, so
+    // it keeps its numbers whatever else is plugged in, then the rest left to right.
     readonly property var screenOrder: {
         const main = MonitorService.effectivePrimaryName
         const rest = Quickshell.screens
@@ -46,7 +46,7 @@ QtObject {
 
     // The workspace before a screen's first; 0 when they are shared.
     function baseOn(monitor: string): int {
-        return root.perScreen ? Math.max(0, root.screenOrder.indexOf(monitor)) * 10 : 0
+        return root.perScreen ? Math.max(0, root.screenOrder.indexOf(monitor)) * root.maximum : 0
     }
 
     // The number a screen shows a workspace as. By default its own are numbered
@@ -56,33 +56,32 @@ QtObject {
         if (SettingsService.workspaceNumbers === "real")
             return workspaceId
         const own = workspaceId - root.baseOn(monitor)
-        return own >= 1 && own <= 10 ? own : workspaceId
+        return own >= 1 && own <= root.maximum ? own : workspaceId
     }
 
     // Every workspace a strip may draw on any screen: per screen, every
-    // screen's ten, and past them any that outlived its screen.
+    // screen's set, and past them any that outlived its screen.
     readonly property int span: root.perScreen
-        ? Math.max(10 * Math.max(1, root.screenOrder.length),
+        ? Math.max(root.maximum * Math.max(1, root.screenOrder.length),
                    ...root.namedIds)
         : root.maximum
 
     // ── OVERVIEW ────────────────────────────────────────────────────────────
     //
-    // The workspaces the overview draws: every screen's ten, one screen after
+    // The workspaces the overview draws: every screen's set, one screen after
     // another, so a screen's overview shows the whole desk and a window can be
     // dropped on a workspace of another screen. Shared, the one set.
     readonly property bool manyScreens: root.perScreen && root.screenOrder.length > 1
 
-    // The overview's rows, each a ten: every screen's own, then a further ten
-    // for each other block of ten the screen holds a workspace in, occupied or
-    // active (a screen on 23, or with windows on 31). Shared, one block of
-    // everything.
+    // The overview's rows: every screen's own, then a further set for each
+    // other block the screen holds a workspace in, occupied or active.
+    // Shared, one block of everything.
     //   { screen, base, label }
     readonly property var overviewBlocks: {
         if (!root.perScreen)
             return [{ screen: "", base: 0, label: "" }]
         const screens = root.screenOrder.length > 0 ? root.screenOrder : [""]
-        const owned = screens.map((name, at) => at * 10)
+        const owned = screens.map((name, at) => at * root.maximum)
         const blocks = []
         for (let at = 0; at < screens.length; at++) {
             const name = screens[at]
@@ -91,7 +90,7 @@ QtObject {
             const note = id => {
                 if (!(id > 0))
                     return
-                const base = Math.floor((id - 1) / 10) * 10
+                const base = Math.floor((id - 1) / root.maximum) * root.maximum
                 if (owned.indexOf(base) < 0 && extra.indexOf(base) < 0)
                     extra.push(base)
             }
@@ -102,7 +101,7 @@ QtObject {
             note(root.activeOn(name))
             extra.sort((left, right) => left - right)
             for (const base of extra)
-                blocks.push({ screen: name, base: base, label: `${name} · ${base + 1}–${base + 10}` })
+                blocks.push({ screen: name, base: base, label: `${name} · ${base + 1}–${base + root.maximum}` })
         }
         return blocks
     }
@@ -115,16 +114,15 @@ QtObject {
             return ids
         }
         for (const block of root.overviewBlocks) {
-            for (let own = 1; own <= 10; own++)
+            for (let own = 1; own <= root.maximum; own++)
                 ids.push(block.base + own)
         }
         return ids
     }
 
-    // A row to each block, ten wide, once there is more than one block: five
-    // wide and two tall for each would not fit a screen.
+    // A row to each block once there is more than one block.
     readonly property bool manyBlocks: root.perScreen && root.overviewBlocks.length > 1
-    readonly property int overviewColumns: root.manyBlocks ? 10 : Math.min(5, root.maximum)
+    readonly property int overviewColumns: root.manyBlocks ? root.maximum : Math.min(5, root.maximum)
     readonly property int overviewRows: Math.ceil(root.overviewIds.length / Math.max(1, root.overviewColumns))
     readonly property int overviewRowHeight: root.manyBlocks ? 94 : 190
     // Past this many rows the overview scrolls.

@@ -214,11 +214,13 @@ local function screen_order()
     return { table.unpack(lines, 2) }
 end
 
+local WORKSPACES = 5
+
 local function screen_base(monitor)
     local order = monitor and screen_order()
     for position, name in ipairs(order or {}) do
         if name == monitor.name then
-            return (position - 1) * 10
+            return (position - 1) * WORKSPACES
         end
     end
     return 0
@@ -244,11 +246,10 @@ local function move_to_workspace(index)
     end
 end
 
-for i = 1, 10 do
-    local key = i % 10
-    bind(mainMod .. " + " .. key, to_workspace(i), { description = "Workspaces · Go to workspace " .. i })
+for i = 1, WORKSPACES do
+    bind(mainMod .. " + " .. i, to_workspace(i), { description = "Workspaces · Go to workspace " .. i })
     bind(
-        mainMod .. " + ALT + " .. key,
+        mainMod .. " + ALT + " .. i,
         move_to_workspace(i),
         { description = "Workspaces · Move the window to workspace " .. i }
     )
@@ -468,6 +469,11 @@ bind("SUPER_L", hl.dsp.global("quickshell:workspaceNumber"), {
 bind(mainMod .. " + A", hl.dsp.global("quickshell:controls"), { description = "Shell · Open the control centre" })
 bind(
     mainMod .. " + TAB",
+    hl.dsp.focus({ workspace = "previous" }),
+    { description = "Workspaces · Toggle the last workspace" }
+)
+bind(
+    mainMod .. " + SHIFT + TAB",
     hl.dsp.global("quickshell:overview"),
     { description = "Shell · Open the workspace overview" }
 )

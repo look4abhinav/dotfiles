@@ -67,8 +67,11 @@ ColumnLayout {
     // so a cell modelling the wrong monitor puts every window on it thousands
     // of pixels outside the cell — which is a workspace that reads as empty.
     function areaFor(monitor: var): var {
-        const width = monitor && monitor.width > 0 ? monitor.width : 1920
-        const height = monitor && monitor.height > 0 ? monitor.height : 1200
+        // hyprctl reports the monitor's physical size while window geometry is
+        // in logical pixels, so the two meet after dividing by the scale.
+        const scale = monitor && monitor.scale > 0 ? monitor.scale : 1
+        const width = monitor && monitor.width > 0 ? monitor.width / scale : 1920
+        const height = monitor && monitor.height > 0 ? monitor.height / scale : 1200
         const reserved = (monitor && monitor.reserved) ? monitor.reserved : [0, 0, 0, 0]
         return {
             x: (monitor ? monitor.x : 0) + reserved[0],
@@ -315,11 +318,6 @@ ColumnLayout {
                             fillMode: Image.PreserveAspectCrop
                             asynchronous: true
                             sourceSize.width: 480
-                            opacity: cell.empty ? 0.62 : 0.3
-
-                            Behavior on opacity {
-                                NumberAnimation { duration: Theme.durationFast }
-                            }
                         }
 
                         // ── WINDOWS ─────────────────────────────────────────
@@ -366,37 +364,28 @@ ColumnLayout {
                                 // information hyprctl reports.
                                 z: thumb.modelData.floating ? 2 : 1
 
-                                // Per-corner radius: a corner touching the
-                                // workspace's corner takes the cell's curve;
-                                // elsewhere it gets the small radius.
-                                readonly property real gapL: thumb.x - board.inset
-                                readonly property real gapT: thumb.y - board.inset
-                                readonly property real gapR:
-                                    cell.width - board.inset - (thumb.x + thumb.width)
-                                readonly property real gapB:
-                                    cell.height - board.inset - (thumb.y + thumb.height)
-
-                                function corner(a: real, b: real): real {
-                                    return Math.max(Theme.radiusSmall,
-                                                    Theme.radiusLarge - Math.max(a, b))
-                                }
+                                // A workspace window has 22 px rounding; scale
+                                // it with everything else and clip the preview
+                                // to the same curve.
+                                readonly property real rounding:
+                                    Math.max(2, Math.min(Theme.radiusLarge, 22 * cell.factor))
 
                                 ClippingRectangle {
                                     id: frame
 
                                     anchors.fill: parent
-                                    topLeftRadius: thumb.corner(thumb.gapL, thumb.gapT)
-                                    topRightRadius: thumb.corner(thumb.gapR, thumb.gapT)
-                                    bottomLeftRadius: thumb.corner(thumb.gapL, thumb.gapB)
-                                    bottomRightRadius: thumb.corner(thumb.gapR, thumb.gapB)
+                                    topLeftRadius: thumb.rounding
+                                    topRightRadius: thumb.rounding
+                                    bottomLeftRadius: thumb.rounding
+                                    bottomRightRadius: thumb.rounding
+                                    contentUnderBorder: true
+                                    radius: thumb.rounding
                                     color: Theme.island
-                                    // Constant width; only the colour
-                                    // changes. Thickening on hover would move
-                                    // the edge the capture is inset from and
-                                    // rescale the thumbnail by a pixel.
+                                    // Outline the pointer's window, over the
+                                    // capture, without changing its size.
                                     border.width: 2
                                     border.color: windowHover.containsMouse
-                                        ? Theme.blue : Theme.borderIn(QsWindow.window)
+                                        ? Theme.blue : "transparent"
 
                                     Behavior on border.color {
                                         ColorAnimation { duration: Theme.durationFast }
@@ -585,10 +574,10 @@ ColumnLayout {
                         }
                     }
 
-                    // Which screen a row of workspaces belongs to, and which ten it
+                    // Which screen a row of workspaces belongs to, and which set it
                     // is when the screen has more than one, on its first cell.
                     Rectangle {
-                        visible: HyprlandService.manyBlocks && cell.index % 10 === 0
+                        visible: HyprlandService.manyBlocks && cell.index % HyprlandService.maximum === 0
                         x: 6
                         y: 6
                         z: 6
@@ -603,7 +592,7 @@ ColumnLayout {
                             id: chipText
 
                             anchors.centerIn: parent
-                            text: HyprlandService.overviewBlocks[Math.floor(cell.index / 10)]?.label ?? ""
+                            text: HyprlandService.overviewBlocks[Math.floor(cell.index / HyprlandService.maximum)]?.label ?? ""
                             font.family: Theme.fontMono
                             font.pixelSize: Theme.fontSizeLabel
                             color: Theme.textMuted
@@ -616,7 +605,7 @@ ColumnLayout {
                     // when a cell empties.
                     Text {
                         anchors.centerIn: parent
-                        text: HyprlandService.numberOn(cell.workspaceId, HyprlandService.overviewBlocks[Math.floor(cell.index / 10)]?.screen ?? "")
+                        text: HyprlandService.numberOn(cell.workspaceId, HyprlandService.overviewBlocks[Math.floor(cell.index / HyprlandService.maximum)]?.screen ?? "")
                         font.family: Theme.fontFamily
                         font.pixelSize: Math.round(cell.height * 0.44)
                         font.weight: Font.DemiBold
@@ -754,11 +743,10 @@ ColumnLayout {
     // lit and shows its window, rather than a second strip appearing.
     readonly property var pads: HyprlandService.overviewPads
     // As many to a row as the workspaces above, each the size of one of their
-    // cells: the proportions of the screen, in the same columns. Worked out from
-    // the island's declared width (`overview` in DynamicIsland: 1560, less 20 a
-    // side), not from the layout, which the tiles are part of.
+    // cells: the proportions of the screen, in the same columns.
     readonly property int padColumns: Math.max(1, Math.min(root.pads.length, root.columns))
-    readonly property real tileWidth: (1520 - (root.columns - 1) * root.gap) / root.columns
+    readonly property real tileWidth:
+        Math.max(0, (root.width - (root.columns - 1) * root.gap) / root.columns)
     readonly property real tileHeight: (root.tileWidth - 6) * root.aspect + 6
     readonly property int padRows: Math.ceil(root.pads.length / root.padColumns)
 

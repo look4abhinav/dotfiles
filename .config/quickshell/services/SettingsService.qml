@@ -725,12 +725,12 @@ Singleton {
         // Dots always shown, and the total number of workspaces. Workspaces
         // past `workspaceCount` still show while occupied.
         property int workspaceCount: 5
-        property int workspaceMax: 10
+        property int workspaceMax: 5
         // `shared`: every screen shares the same workspaces. `screen`: each
-        // has ten of its own, the main screen 1–10 and the rest after it.
+        // has its own set, the main screen first and the rest after it.
         property string workspaceMode: "shared"
-        // "block": a screen numbers its own ten from 1; "real": every workspace
-        // shows its own number, so 23 reads as 23.
+        // "block": a screen numbers its own workspaces from 1; "real": every
+        // workspace shows its own number, so 23 reads as 23.
         property string workspaceNumbers: "block"
         // How the strip draws each workspace: a shape (`dots`, `bars`, `rings`)
         // or its number written out (`numbers`, `roman`, `kanji`, `greek`).
