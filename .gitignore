@@ -61,7 +61,7 @@ env/
 
 # ── GNU Stow ──────────────────────────────────────────────
 # If you ever accidentally run stow without --target:
-usr/
+/usr/
 
 # ── Misc dotfile artifacts ────────────────────────────────
 *.bak
