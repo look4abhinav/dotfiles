@@ -6,7 +6,6 @@
 \.env$
 \.env\..*$
 README\.md$
-^/scripts($|/)
 ^/system($|/)
 ^/\.ruff_cache($|/)
 __pycache__/
