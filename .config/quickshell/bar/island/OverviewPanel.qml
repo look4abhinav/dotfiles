@@ -364,11 +364,12 @@ ColumnLayout {
                                 // information hyprctl reports.
                                 z: thumb.modelData.floating ? 2 : 1
 
-                                // A workspace window has 22 px rounding; scale
-                                // it with everything else and clip the preview
-                                // to the same curve.
+                                // Scale the configured window rounding with
+                                // everything else and clip the preview to the
+                                // same curve.
                                 readonly property real rounding:
-                                    Math.max(2, Math.min(Theme.radiusLarge, 22 * cell.factor))
+                                    Math.max(2, Math.min(Theme.radiusLarge,
+                                        CompositorService.value("decoration:rounding", 22) * cell.factor))
 
                                 ClippingRectangle {
                                     id: frame
