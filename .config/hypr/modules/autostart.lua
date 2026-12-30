@@ -1,17 +1,13 @@
 -- Autostart
 --
--- Programs spawned once when the session starts. The hyprland.start event
--- fires exactly once per session, so these are not re-run on config reload.
+-- Quickshell owns org.freedesktop.Notifications, clipboard watching, idle
+-- locking, and polkit auth (falling back to the KDE agent if needed).
+
+local apps = require("modules.programs")
+
 local programs = {
-    "qs --no-duplicate",
-    "mako",
-    "waypaper --restore",
-    "hypridle -c ~/.config/hypr/hypridle.conf",
-    -- cliphist -max-items mirrors the daily prune cap in
-    -- ~/.config/systemd/user/cliphist-prune.service; keep both in sync.
-    "wl-paste --type text --watch cliphist store -max-items 500",
-    "wl-paste --type image --watch cliphist store -max-items 500",
-    "sh -c 'test -x /usr/lib/polkit-kde-authentication-agent-1 && exec /usr/lib/polkit-kde-authentication-agent-1'",
+    "qs -d",
+    "awww-daemon",
     "hyprctl setcursor Bibata-Modern-Ice 26",
     "kanshi",
 }
@@ -20,4 +16,16 @@ hl.on("hyprland.start", function()
     for _, cmd in ipairs(programs) do
         hl.exec_cmd(cmd)
     end
+
+    -- Only reload hyprpm when plugins are already built so login stays quiet.
+    hl.exec_cmd(
+        's="${XDG_STATE_HOME:-$HOME/.local/state}/impasto"; '
+            .. 'if test -f "$s/plugins-pending"; then r=$(cat "$s/plugins-pending"); '
+            .. 'elif test -d "/var/cache/hyprpm/$USER" && { hyprpm reload; '
+            .. 'hyprctl plugin list | grep -q "^no plugins loaded" && hyprpm list | grep -q true; }; then '
+            .. 'r=$(sed -n 3p "$s/version"); else exit 0; fi; '
+            .. 'test -x "$r/setup" && '
+            .. apps.terminal
+            .. ' --wait-after-command=true -e "$r/setup" plugins'
+    )
 end)
