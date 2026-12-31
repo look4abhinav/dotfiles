@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+cleanup() {
+    true
+}
+trap cleanup EXIT
+
+exec cage -s -- qs -p /etc/greetd/quickshell

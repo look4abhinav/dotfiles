@@ -163,9 +163,9 @@ chpwd() {
 up() {
   emulate -L zsh
   if (( $+commands[paru] )); then
-    paru -Syu --noconfirm
+    paru -Syu
   else
-    sudo pacman -Syu --noconfirm
+    sudo pacman -Syu
   fi
 
   (( $+commands[uv] )) || return 0

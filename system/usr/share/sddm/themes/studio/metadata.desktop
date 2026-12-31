@@ -1,7 +1,0 @@
-# No ConfigFile: the theme's values are fixed in components/Theme.qml.
-
-[SddmGreeterTheme]
-Name=studio
-Type=sddm-theme
-QtVersion=6
-MainScript=Main.qml

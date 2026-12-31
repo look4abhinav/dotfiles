@@ -1,4 +1,14 @@
--- Animations: curves and durations live in Quickshell's theme/Motion.qml and
--- are pushed dynamically at startup and on config reload.
-
-hl.config({ animations = { enabled = true } })
+hl.config({
+    animations = {
+        enabled = true,
+        bezier = {
+            { "smooth", 0.22, 1.0, 0.36, 1.0 },
+        },
+        animation = {
+            { "windows", 1, 3, "smooth", "slide" },
+            { "windowsOut", 1, 2, "smooth", "popin 85%" },
+            { "fade", 1, 2, "smooth" },
+            { "workspaces", 1, 3, "smooth", "slide" },
+        },
+    },
+})

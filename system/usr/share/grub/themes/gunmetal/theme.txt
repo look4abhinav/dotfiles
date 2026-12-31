@@ -1,0 +1,46 @@
+title-text: ""
+desktop-image: "background.png"
+desktop-color: "#0e0f12"
+terminal-font: "JetBrains Mono Regular 15"
+terminal-left: "4%"
+terminal-top: "4%"
+terminal-width: "92%"
+terminal-height: "92%"
+
++ boot_menu {
+    left = 32%
+    top = 44%
+    width = 36%
+    height = 20%
+    item_font = "JetBrains Mono Medium 20"
+    item_color = "#7e8490"
+    selected_item_color = "#f0f2f5"
+    item_height = 56
+    item_padding = 26
+    item_spacing = 10
+    selected_item_pixmap_style = "select_*.png"
+    icon_width = 0
+    icon_height = 0
+}
+
++ progress_bar {
+    id = "__timeout__"
+    left = 35%
+    top = 61.8%
+    width = 30%
+    height = 4
+    bar_style = "progress_frame_*.png"
+    highlight_style = "progress_hl_*.png"
+    show_text = false
+}
+
++ label {
+    id = "__timeout__"
+    left = 35%
+    top = 63.4%
+    width = 30%
+    align = "center"
+    text = "Booting in %d s"
+    font = "JetBrains Mono Regular 15"
+    color = "#6f7580"
+}

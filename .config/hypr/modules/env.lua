@@ -1,9 +1,6 @@
--- Environment variables exported to the Hyprland session.
-
 local vars = {
-    { "XCURSOR_SIZE", "26" },
-    { "HYPRCURSOR_SIZE", "26" },
-    { "HYPRCURSOR_THEME", "studio-cursor" },
+    { "XCURSOR_SIZE", "24" },
+    { "HYPRCURSOR_SIZE", "24" },
     { "XCURSOR_THEME", "Bibata-Modern-Ice" },
     { "QT_QPA_PLATFORM", "wayland;xcb" },
     { "QT_QPA_PLATFORMTHEME", "qt6ct" },
@@ -19,33 +16,3 @@ end
 for _, v in ipairs(vars) do
     hl.env(v[1], v[2])
 end
-
-local home = os.getenv("HOME")
-local config = os.getenv("XDG_CONFIG_HOME") or home .. "/.config"
-
-local function user_dirs()
-    local dirs = {}
-    local file = io.open(config .. "/user-dirs.dirs")
-    if not file then
-        return dirs
-    end
-    for line in file:lines() do
-        local name, value = line:match('^XDG_(%u+)_DIR="(.*)"$')
-        if name then
-            local rest = value:match("^%$HOME(.*)$")
-            dirs[name] = (rest and home .. rest or value):gsub("\\(.)", "%1")
-        end
-    end
-    file:close()
-    return dirs
-end
-
-local dirs = user_dirs()
-local captures = dirs.SCREENSHOTS or (dirs.PICTURES or home) .. "/Screenshots"
-local recordings = dirs.SCREENCASTS or (dirs.VIDEOS or home) .. "/Screencasts"
-local camera = dirs.CAMERA or (dirs.PICTURES or home) .. "/Camera"
-
-hl.env("STUDIO_CAPTURES", captures)
-hl.env("HYPRSHOT_DIR", captures)
-hl.env("STUDIO_RECORDINGS", recordings)
-hl.env("STUDIO_CAMERA", camera)

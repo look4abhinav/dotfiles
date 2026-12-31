@@ -16,38 +16,17 @@ if not vim.uv.fs_stat(lazypath) then
 end
 vim.opt.rtp:prepend(lazypath)
 
--- Load studio's live palette when present on desktop; fall back to Catppuccin Mocha on headless hosts.
-local state_dir = vim.env.XDG_STATE_HOME or (vim.env.HOME .. "/.local/state")
-local studio_rtp = state_dir .. "/quickshell/nvim"
-local use_studio = vim.fn.filereadable(studio_rtp .. "/colors/studio.lua") == 1
-if use_studio then
-    vim.opt.rtp:prepend(studio_rtp)
-    vim.cmd.colorscheme("studio")
-end
-
 require("lazy").setup({
     {
-        "catppuccin/nvim",
-        name = "catppuccin",
-        lazy = use_studio,
+        "folke/tokyonight.nvim",
+        lazy = false,
         priority = 1000,
-        config = function()
-            require("catppuccin").setup({
-                flavour = "mocha",
-                auto_integrations = false,
-                integrations = {
-                    blink_cmp = { style = "bordered" },
-                    gitsigns = true,
-                    mini = { enabled = true },
-                    native_lsp = { enabled = true },
-                    render_markdown = true,
-                    snacks = { enabled = true },
-                    treesitter = true,
-                },
-            })
-            if not use_studio then
-                vim.cmd.colorscheme("catppuccin-mocha")
-            end
+        opts = {
+            style = "night",
+        },
+        config = function(_, opts)
+            require("tokyonight").setup(opts)
+            vim.cmd.colorscheme("tokyonight-night")
         end,
     },
 
@@ -198,7 +177,7 @@ require("lazy").setup({
         dependencies = "nvim-tree/nvim-web-devicons",
         opts = {
             options = {
-                theme = use_studio and "auto" or "catppuccin-nvim",
+                theme = "tokyonight",
                 globalstatus = true,
                 component_separators = { left = "│", right = "│" },
                 section_separators = { left = "", right = "" },
