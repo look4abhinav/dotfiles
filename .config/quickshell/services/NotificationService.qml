@@ -32,6 +32,9 @@ Singleton {
 
     property var current: null
     property var history: []
+    property var expiries: ({})
+    property var watchers: ({})
+    property var pendingUpdates: ({})
     readonly property int historyLimit: 50
 
     readonly property bool active: root.current !== null
@@ -66,7 +69,36 @@ Singleton {
     // Expiring it closes it, so the island lets go through `closing` below.
     readonly property Component lifetime: Component {
         Timer {
-            running: true
+            repeat: false
+        }
+    }
+
+    // Applications may update an open notification in place (replaces_id),
+    // which does not emit `server.notification` again. Watchers notice those
+    // updates so the history follows them and the island can show them again.
+    readonly property Component watcher: Component {
+        Connections {
+            id: watch
+            property var notification
+            target: notification
+
+            function onSummaryChanged(): void {
+                root.notificationUpdated(notification)
+            }
+
+            function onBodyChanged(): void {
+                root.notificationUpdated(notification)
+            }
+
+            function onUrgencyChanged(): void {
+                root.notificationUpdated(notification)
+            }
+
+            function onClosed(): void {
+                const id = notification.id
+                root.forgetExpiry(id)
+                Qt.callLater(() => root.unwatch(id))
+            }
         }
     }
 
@@ -75,39 +107,120 @@ Singleton {
         return root.history.some(entry => entry.live && entry.id === notification.id)
     }
 
+    function watch(notification: var): void {
+        if (!notification || root.watchers[notification.id])
+            return
+        root.watchers[notification.id] = root.watcher.createObject(root, {
+            notification: notification
+        })
+    }
+
+    function unwatch(id: var): void {
+        const watcher = root.watchers[id]
+        if (!watcher)
+            return
+        delete root.watchers[id]
+        watcher.destroy()
+    }
+
+    function forgetExpiry(id: var): void {
+        const timer = root.expiries[id]
+        if (!timer)
+            return
+        delete root.expiries[id]
+        timer.destroy()
+    }
+
+    function expired(notification: var): void {
+        if (!notification)
+            return
+        if (root.isListed(notification)) {
+            // Only the popup ends. The application keeps the notification as
+            // open, so a click in the history can still reach it (a browser
+            // takes the user to the tab); the history closes it when it drops
+            // the entry.
+            if (root.current === notification)
+                root.dismiss()
+        } else {
+            notification.expire()
+        }
+    }
+
     function expireLater(notification: var): void {
         const timeout = root.timeoutFor(notification)
-        if (timeout <= 0)
+        const timer = root.expiries[notification.id]
+        if (timeout <= 0) {
+            if (timer)
+                timer.stop()
             return
-        const timer = root.lifetime.createObject(root, { interval: timeout })
-        const done = () => {
-            if (timer)
-                timer.destroy()
         }
-        timer.triggered.connect(() => {
-            if (notification) {
-                if (root.isListed(notification)) {
-                    // Only the popup ends. The application keeps the
-                    // notification as open, so a click in the history can still
-                    // reach it (a browser takes the user to the tab); the
-                    // history closes it when it drops the entry.
-                    if (root.current === notification)
-                        root.dismiss()
-                } else {
-                    notification.expire()
-                }
-            }
-            done()
+        if (!timer) {
+            const created = root.lifetime.createObject(root, { interval: timeout })
+            if (!created)
+                return
+            root.expiries[notification.id] = created
+            created.triggered.connect(() => root.expired(notification))
+            created.restart()
+            return
+        }
+        timer.interval = timeout
+        timer.restart()
+    }
+
+    function notificationUpdated(notification: var): void {
+        if (!notification)
+            return
+        const id = notification.id
+        if (root.pendingUpdates[id])
+            return
+        root.pendingUpdates[id] = true
+        Qt.callLater(() => {
+            delete root.pendingUpdates[id]
+            const live = root.server.trackedNotifications.values.find(n => n.id === id)
+            if (live)
+                root.refresh(live)
         })
-        notification.closed.connect(done)
-        // An application that updates its notification in place (a progress
-        // bar, a volume) starts its clock again.
-        const again = () => {
-            if (timer)
-                timer.restart()
+    }
+
+    function refresh(notification: var): void {
+        const rule = root.ruleFor(notification.appName ?? "")
+        if (rule === "mute")
+            return
+
+        if (root.isListed(notification)) {
+            let changed = false
+            const next = root.history.map(entry => {
+                if (!entry.live || entry.id !== notification.id)
+                    return entry
+                if (entry.summary === notification.summary
+                    && entry.body === notification.body
+                    && entry.urgency === notification.urgency)
+                    return entry
+                entry.time = Date.now()
+                entry.summary = notification.summary
+                entry.body = notification.body
+                entry.urgency = notification.urgency
+                changed = true
+                return entry
+            })
+            if (changed)
+                root.keep(next, false)
+        } else if (!notification.transient && rule !== "popup") {
+            root.keep([root.record(notification)]
+                .concat(root.history)
+                .slice(0, root.historyLimit), false)
         }
-        notification.summaryChanged.connect(again)
-        notification.bodyChanged.connect(again)
+
+        root.expireLater(notification)
+
+        const isCritical = notification.urgency === NotificationUrgency.Critical
+        if (rule === "silent" || (root.doNotDisturb && !isCritical))
+            return
+        if (root.critical && !isCritical)
+            return
+
+        root.current = notification
+        root.arrived(notification)
     }
 
     // An application can close its own notification while the island is
@@ -123,6 +236,10 @@ Singleton {
         // Critical urgency waits for the user. Anything else that asks to stay
         // forever is capped, or a misbehaving application owns the island.
         if (notification.urgency === NotificationUrgency.Critical)
+            return 0
+        // HyperVoice's progress notification stays up until the script replaces
+        // it with the timed Done/error notification after pasting.
+        if (notification.appName === "HyperVoice" && notification.expireTimeout <= 0)
             return 0
         if (notification.expireTimeout > 0)
             return Math.min(notification.expireTimeout, 15000)
@@ -402,6 +519,7 @@ Singleton {
             notification.dismiss()
             return
         }
+        root.watch(notification)
         root.received(notification.appName ?? "")
 
         // A transient notification asks not to be kept.
