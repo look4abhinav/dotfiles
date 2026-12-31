@@ -3,8 +3,6 @@
 // │   D A Y   P I C K E R                                                    │
 // │   month grid date picker                                                 │
 // │                                                                          │
-// │   github.com/andreumassanet/impasto                                      │
-// │                                                                          │
 // ╰──────────────────────────────────────────────────────────────────────────╯
 
 import QtQuick

@@ -3,8 +3,6 @@
 // │   C   L   I   P   B   O   A   R   D                                      │
 // │   clipboard drawing for the tasks face                                   │
 // │                                                                          │
-// │   github.com/andreumassanet/impasto                                      │
-// │                                                                          │
 // ╰──────────────────────────────────────────────────────────────────────────╯
 
 import QtQuick

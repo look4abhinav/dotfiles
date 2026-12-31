@@ -3,8 +3,6 @@
 // │   C   A   L   E   N   D   A   R       F   A   C   E                      │
 // │   today as a sticker, the month on a sheet · sticker                     │
 // │                                                                          │
-// │   github.com/andreumassanet/impasto                                      │
-// │                                                                          │
 // ╰──────────────────────────────────────────────────────────────────────────╯
 
 import QtQuick

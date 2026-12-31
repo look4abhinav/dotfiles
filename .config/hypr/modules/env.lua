@@ -3,7 +3,7 @@
 local vars = {
     { "XCURSOR_SIZE", "26" },
     { "HYPRCURSOR_SIZE", "26" },
-    { "HYPRCURSOR_THEME", "impasto-cursor" },
+    { "HYPRCURSOR_THEME", "studio-cursor" },
     { "XCURSOR_THEME", "Bibata-Modern-Ice" },
     { "QT_QPA_PLATFORM", "wayland;xcb" },
     { "QT_QPA_PLATFORMTHEME", "qt6ct" },
@@ -45,7 +45,7 @@ local captures = dirs.SCREENSHOTS or (dirs.PICTURES or home) .. "/Screenshots"
 local recordings = dirs.SCREENCASTS or (dirs.VIDEOS or home) .. "/Screencasts"
 local camera = dirs.CAMERA or (dirs.PICTURES or home) .. "/Camera"
 
-hl.env("IMPASTO_CAPTURES", captures)
+hl.env("STUDIO_CAPTURES", captures)
 hl.env("HYPRSHOT_DIR", captures)
-hl.env("IMPASTO_RECORDINGS", recordings)
-hl.env("IMPASTO_CAMERA", camera)
+hl.env("STUDIO_RECORDINGS", recordings)
+hl.env("STUDIO_CAMERA", camera)

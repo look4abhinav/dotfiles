@@ -4,8 +4,6 @@
 // │   the player in the island · cover, track, controls and lyrics           │
 // │                                                                          │
 // │                                                                          │
-// │   github.com/andreumassanet/impasto                                      │
-// │                                                                          │
 // ╰──────────────────────────────────────────────────────────────────────────╯
 
 import QtQuick

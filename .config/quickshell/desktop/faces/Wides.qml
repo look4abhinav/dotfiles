@@ -3,8 +3,6 @@
 // │   W   I   D   E   S                                                      │
 // │   4×2 widget faces                                                       │
 // │                                                                          │
-// │   github.com/andreumassanet/impasto                                      │
-// │                                                                          │
 // ╰──────────────────────────────────────────────────────────────────────────╯
 
 import QtQuick

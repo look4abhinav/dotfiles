@@ -3,8 +3,6 @@
 // │   S Y S T E M   S E R V I C E                                            │
 // │   radios and power profile · polled radios, the pushed profile           │
 // │                                                                          │
-// │   github.com/andreumassanet/impasto                                      │
-// │                                                                          │
 // ╰──────────────────────────────────────────────────────────────────────────╯
 
 pragma Singleton

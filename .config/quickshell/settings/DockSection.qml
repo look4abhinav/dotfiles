@@ -3,8 +3,6 @@
 // │   D O C K   S E C T I O N                                                │
 // │   dock · position, pinned apps and behaviour                             │
 // │                                                                          │
-// │   github.com/andreumassanet/impasto                                      │
-// │                                                                          │
 // ╰──────────────────────────────────────────────────────────────────────────╯
 
 import QtQuick

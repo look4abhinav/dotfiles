@@ -5,8 +5,6 @@
 # │   G I T H U B                                                            │
 # │   github contribution calendar scraper                                   │
 # │                                                                          │
-# │   github.com/andreumassanet/impasto                                      │
-# │                                                                          │
 # ╰──────────────────────────────────────────────────────────────────────────╯
 
 """A year of contributions, scraped from a public GitHub profile.

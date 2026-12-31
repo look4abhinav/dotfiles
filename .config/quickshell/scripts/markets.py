@@ -5,8 +5,6 @@
 # │   M A R K E T S                                                          │
 # │   prices for a watchlist · coingecko and the ecb's rates                 │
 # │                                                                          │
-# │   github.com/andreumassanet/impasto                                      │
-# │                                                                          │
 # ╰──────────────────────────────────────────────────────────────────────────╯
 
 """Prices, the day's change and a recent history for a list of pairs.

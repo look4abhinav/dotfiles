@@ -3,8 +3,6 @@
 // │   A   N   A   L   O   G   U   E                                          │
 // │   analogue widget theme · one drawn object per module                    │
 // │                                                                          │
-// │   github.com/andreumassanet/impasto                                      │
-// │                                                                          │
 // ╰──────────────────────────────────────────────────────────────────────────╯
 
 import QtQuick

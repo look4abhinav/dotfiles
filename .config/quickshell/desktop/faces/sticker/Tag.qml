@@ -3,8 +3,6 @@
 // │   T   A   G                                                              │
 // │   a pill sticker with words on it                                        │
 // │                                                                          │
-// │   github.com/andreumassanet/impasto                                      │
-// │                                                                          │
 // ╰──────────────────────────────────────────────────────────────────────────╯
 
 import QtQuick

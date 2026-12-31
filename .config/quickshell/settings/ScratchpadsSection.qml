@@ -3,8 +3,6 @@
 // │   S C R A T C H P A D S   S E C T I O N                                  │
 // │   scratchpads · a special workspace, its key, icon and command           │
 // │                                                                          │
-// │   github.com/andreumassanet/impasto                                      │
-// │                                                                          │
 // ╰──────────────────────────────────────────────────────────────────────────╯
 
 import QtQuick

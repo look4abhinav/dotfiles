@@ -5,8 +5,6 @@
 # │   L Y R I C S                                                            │
 # │   the playing track's lyrics · lrclib.net, cached                        │
 # │                                                                          │
-# │   github.com/andreumassanet/impasto                                      │
-# │                                                                          │
 # ╰──────────────────────────────────────────────────────────────────────────╯
 
 """One track's lyrics from lrclib.net, timed per line when it has them.
@@ -35,7 +33,7 @@ import urllib.request
 
 ENDPOINT = "https://lrclib.net/api"
 TIMEOUT = 8
-AGENT = "impasto (github.com/andreumassanet/impasto)"
+AGENT = "studio"
 MISS_TTL = 7 * 24 * 3600
 # Untimed lyrics are kept a day: a timed record may turn up under a name the
 # lookup reads better.

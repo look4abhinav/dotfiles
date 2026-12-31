@@ -3,8 +3,6 @@
 // │   N   O   T   E       F   A   C   E                                      │
 // │   a note as a desktop widget                                             │
 // │                                                                          │
-// │   github.com/andreumassanet/impasto                                      │
-// │                                                                          │
 // ╰──────────────────────────────────────────────────────────────────────────╯
 
 import QtQuick

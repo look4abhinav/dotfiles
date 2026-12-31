@@ -3,8 +3,6 @@
 // │   G   I   T   H   U   B       F   A   C   E                              │
 // │   the contribution wall on the wallpaper · modern                        │
 // │                                                                          │
-// │   github.com/andreumassanet/impasto                                      │
-// │                                                                          │
 // ╰──────────────────────────────────────────────────────────────────────────╯
 
 import QtQuick

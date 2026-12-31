@@ -3,8 +3,6 @@
 // │   G   A   M   E   S       F   A   C   E                                  │
 // │   the arcade on a sticker, with play beside it                           │
 // │                                                                          │
-// │   github.com/andreumassanet/impasto                                      │
-// │                                                                          │
 // ╰──────────────────────────────────────────────────────────────────────────╯
 
 import QtQuick

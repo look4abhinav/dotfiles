@@ -3,8 +3,6 @@
 // │   U S A G E   R I N G                                                    │
 // │   screen time · a ring split by group, the rest in grey                  │
 // │                                                                          │
-// │   github.com/andreumassanet/impasto                                      │
-// │                                                                          │
 // ╰──────────────────────────────────────────────────────────────────────────╯
 
 pragma ComponentBehavior: Bound

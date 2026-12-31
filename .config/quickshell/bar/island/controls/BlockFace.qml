@@ -3,8 +3,6 @@
 // │   B L O C K   F A C E                                                    │
 // │   maps a block id and size to its card                                   │
 // │                                                                          │
-// │   github.com/andreumassanet/impasto                                      │
-// │                                                                          │
 // ╰──────────────────────────────────────────────────────────────────────────╯
 
 import QtQuick
@@ -43,7 +41,7 @@ Item {
         weather: weatherBlock,
         calendar: calendarBlock,
         notifications: notificationsBlock,
-        impasto: impastoBlock,
+        studio: studioBlock,
         pet: petBlock,
         clock: clockBlock,
         games: gamesBlock,
@@ -160,8 +158,8 @@ Item {
     }
 
     Component {
-        id: impastoBlock
-        ImpastoBlock {
+        id: studioBlock
+        StudioBlock {
             cols: root.shape.cols
             rows: root.shape.rows
         }

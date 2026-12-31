@@ -5,8 +5,6 @@
 # │   M A C H I N E                                                          │
 # │   hardware and os summary                                                │
 # │                                                                          │
-# │   github.com/andreumassanet/impasto                                      │
-# │                                                                          │
 # ╰──────────────────────────────────────────────────────────────────────────╯
 
 """Static facts about the machine, for the control centre and the greeting.

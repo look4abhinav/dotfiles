@@ -70,7 +70,7 @@ hl.window_rule({
 
 hl.window_rule({
     name = "shell-terminal",
-    match = { class = "^(impasto-packages|impasto-update|com\\.impasto\\.packages|com\\.impasto\\.update)$" },
+    match = { class = "^(studio-packages|studio-update|com\\.studio\\.packages|com\\.studio\\.update)$" },
     float = true,
     center = true,
     size = { 1000, 620 },
@@ -100,8 +100,8 @@ hl.window_rule({
 -- Blur behind desktop widgets only where pixels are opaque enough so the
 -- wallpaper is not blurred everywhere.
 hl.layer_rule({
-    name = "impasto-desktop-blur",
-    match = { namespace = "^(impasto-desktop)$" },
+    name = "studio-desktop-blur",
+    match = { namespace = "^(studio-desktop)$" },
     blur = true,
     ignore_alpha = 0.12,
 })

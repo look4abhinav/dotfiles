@@ -4,8 +4,6 @@
 # │   S O N G                                                                │
 # │   control centre · name the song that is playing                         │
 # │                                                                          │
-# │   github.com/andreumassanet/impasto                                      │
-# │                                                                          │
 # ╰──────────────────────────────────────────────────────────────────────────╯
 
 """The control centre's Song tile.

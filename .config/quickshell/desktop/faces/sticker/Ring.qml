@@ -3,8 +3,6 @@
 // │   R   I   N   G                                                          │
 // │   a round-capped arc over its track                                      │
 // │                                                                          │
-// │   github.com/andreumassanet/impasto                                      │
-// │                                                                          │
 // ╰──────────────────────────────────────────────────────────────────────────╯
 
 import QtQuick

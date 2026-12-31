@@ -3,8 +3,6 @@
 // │   C A P T U R E   S E R V I C E                                          │
 // │   screenshots · capture, crop and save                                   │
 // │                                                                          │
-// │   github.com/andreumassanet/impasto                                      │
-// │                                                                          │
 // ╰──────────────────────────────────────────────────────────────────────────╯
 
 pragma Singleton
@@ -261,7 +259,7 @@ Singleton {
 
     readonly property Process shooter: Process {
         // What follows the time in a saved file's name.
-        environment: ({ IMPASTO_CAPTURE_SUFFIX: SettingsService.captureSuffix })
+        environment: ({ STUDIO_CAPTURE_SUFFIX: SettingsService.captureSuffix })
         stdout: StdioCollector {
             onStreamFinished: root.took(text)
         }

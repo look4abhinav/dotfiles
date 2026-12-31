@@ -3,8 +3,6 @@
 // │   V E R S I O N   S E R V I C E                                          │
 // │   what is installed · and what the checkout it came from has waiting     │
 // │                                                                          │
-// │   github.com/andreumassanet/impasto                                      │
-// │                                                                          │
 // ╰──────────────────────────────────────────────────────────────────────────╯
 
 pragma Singleton
@@ -32,7 +30,7 @@ Singleton {
     // last two only where the installer records them.
 
     readonly property FileView file: FileView {
-        path: `${Quickshell.env("XDG_STATE_HOME") || Quickshell.env("HOME") + "/.local/state"}/impasto/version`
+        path: `${Quickshell.env("XDG_STATE_HOME") || Quickshell.env("HOME") + "/.local/state"}/studio/version`
         printErrors: false
         watchChanges: true
         onFileChanged: reload()
@@ -140,8 +138,8 @@ Singleton {
     function update(): void {
         if (root.repo === "")
             return
-        Quickshell.execDetached(["ghostty", "--class=com.impasto.update",
-                                 "--title=impasto update",
+        Quickshell.execDetached(["ghostty", "--class=com.studio.update",
+                                 "--title=studio update",
                                  "-e", "sh", "-c", PackagesService.holdScript, "sh",
                                  `${root.repo}/setup`, "update"])
     }
@@ -161,7 +159,7 @@ Singleton {
     property bool changing: false
 
     readonly property FileView manifest: FileView {
-        path: `${Quickshell.env("XDG_STATE_HOME") || Quickshell.env("HOME") + "/.local/state"}/impasto/home.manifest`
+        path: `${Quickshell.env("XDG_STATE_HOME") || Quickshell.env("HOME") + "/.local/state"}/studio/home.manifest`
         printErrors: false
         watchChanges: true
         onFileChanged: {

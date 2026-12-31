@@ -19,7 +19,7 @@ hl.on("hyprland.start", function()
 
     -- Only reload hyprpm when plugins are already built so login stays quiet.
     hl.exec_cmd(
-        's="${XDG_STATE_HOME:-$HOME/.local/state}/impasto"; '
+        's="${XDG_STATE_HOME:-$HOME/.local/state}/studio"; '
             .. 'if test -f "$s/plugins-pending"; then r=$(cat "$s/plugins-pending"); '
             .. 'elif test -d "/var/cache/hyprpm/$USER" && { hyprpm reload; '
             .. 'hyprctl plugin list | grep -q "^no plugins loaded" && hyprpm list | grep -q true; }; then '

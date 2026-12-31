@@ -3,8 +3,6 @@
 // │   S   T   A   T   S       F   A   C   E                                  │
 // │   processor, memory and heat as three badges · sticker                   │
 // │                                                                          │
-// │   github.com/andreumassanet/impasto                                      │
-// │                                                                          │
 // ╰──────────────────────────────────────────────────────────────────────────╯
 
 import QtQuick

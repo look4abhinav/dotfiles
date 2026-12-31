@@ -3,8 +3,6 @@
 // │   C A R O U S E L                                                        │
 // │   horizontal carousel · the centred tile enlarged                        │
 // │                                                                          │
-// │   github.com/andreumassanet/impasto                                      │
-// │                                                                          │
 // ╰──────────────────────────────────────────────────────────────────────────╯
 
 import QtQuick

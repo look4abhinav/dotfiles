@@ -3,8 +3,6 @@
 // │   P R O F I L E   S E R V I C E                                          │
 // │   profiles · switch, rename, import and export                           │
 // │                                                                          │
-// │   github.com/andreumassanet/impasto                                      │
-// │                                                                          │
 // ╰──────────────────────────────────────────────────────────────────────────╯
 
 pragma Singleton
@@ -213,7 +211,7 @@ Singleton {
     //
     // A plain JSON file:
     //
-    //   impasto    the format, `format` — a number, and the file's mark
+    //   studio    the format, `format` — a number, and the file's mark
     //   name       what it was called
     //   wallpaper  the picture, with the home directory written as `~`
     //   palette    "adaptive", or a palette id from `Palettes`
@@ -245,7 +243,7 @@ Singleton {
             return
         const file = /\.json$/i.test(path) ? path : `${path}.json`
         const document = {
-            impasto: root.format,
+            studio: root.format,
             name: found.name,
             wallpaper: root.tilde(root.wallpaperOf(id)),
             palette: root.paletteOf(id),
@@ -288,11 +286,11 @@ Singleton {
     function receive(text: string, path: string): void {
         const document = root.parse(text)
         if (document === null) {
-            OsdService.requested("󰀦", Tr.t("Not an impasto profile"), -1)
+            OsdService.requested("󰀦", Tr.t("Not an studio profile"), -1)
             return
         }
-        if (document.impasto > root.format) {
-            OsdService.requested("󰀦", Tr.t("Made by a newer impasto"), -1)
+        if (document.studio > root.format) {
+            OsdService.requested("󰀦", Tr.t("Made by a newer studio"), -1)
             return
         }
 
@@ -319,7 +317,7 @@ Singleton {
             return null
         }
         const given = document ? document.settings : null
-        if (!document || typeof document !== "object" || typeof document.impasto !== "number"
+        if (!document || typeof document !== "object" || typeof document.studio !== "number"
                 || !given || typeof given !== "object" || Array.isArray(given))
             return null
         return document
@@ -349,7 +347,7 @@ Singleton {
     // stays deleted and a new one arrives with an update. A fresh install
     // switches to the first. They are also what the Import dialog opens.
     readonly property string shippedDirectory:
-        `${Quickshell.env("XDG_DATA_HOME") || root.home + "/.local/share"}/impasto/profiles`
+        `${Quickshell.env("XDG_DATA_HOME") || root.home + "/.local/share"}/studio/profiles`
 
     // File name without `.json` → document, as read. The name sorts them, so
     // they arrive in the order their files are numbered.
@@ -379,7 +377,7 @@ Singleton {
 
             onLoaded: {
                 const document = root.parse(text())
-                if (document !== null && document.impasto <= root.format) {
+                if (document !== null && document.studio <= root.format) {
                     const next = Object.assign({}, root.shipped)
                     next[fileBaseName] = document
                     root.shipped = next

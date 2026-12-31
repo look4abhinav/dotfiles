@@ -3,8 +3,6 @@
 // │   C   U   T                                                              │
 // │   one sticker · a shape with a vinyl edge, tilted                        │
 // │                                                                          │
-// │   github.com/andreumassanet/impasto                                      │
-// │                                                                          │
 // ╰──────────────────────────────────────────────────────────────────────────╯
 
 import QtQuick

@@ -3,8 +3,6 @@
 // │   P E T   F A C E                                                        │
 // │   one creature, drawn · the style the setting names                      │
 // │                                                                          │
-// │   github.com/andreumassanet/impasto                                      │
-// │                                                                          │
 // ╰──────────────────────────────────────────────────────────────────────────╯
 
 import QtQuick

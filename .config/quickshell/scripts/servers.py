@@ -5,8 +5,6 @@
 # │   S E R V E R S                                                          │
 # │   development servers · the ports listening, and what opened them        │
 # │                                                                          │
-# │   github.com/andreumassanet/impasto                                      │
-# │                                                                          │
 # ╰──────────────────────────────────────────────────────────────────────────╯
 
 """The development servers this user has listening, as JSON.

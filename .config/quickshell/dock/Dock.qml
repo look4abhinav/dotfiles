@@ -3,8 +3,6 @@
 // │   D O C K                                                                │
 // │   dock · pinned and running applications                                 │
 // │                                                                          │
-// │   github.com/andreumassanet/impasto                                      │
-// │                                                                          │
 // ╰──────────────────────────────────────────────────────────────────────────╯
 
 import QtQuick
@@ -195,7 +193,7 @@ PanelWindow {
     implicitWidth: root.screen.width
     implicitHeight: root.screen.height
 
-    WlrLayershell.namespace: "impasto-dock"
+    WlrLayershell.namespace: "studio-dock"
     WlrLayershell.keyboardFocus: WlrKeyboardFocus.None
 
     // It never reserves: windows pass under it, and the desktop keeps its

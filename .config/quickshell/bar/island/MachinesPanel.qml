@@ -3,8 +3,6 @@
 // │   M A C H I N E S   P A N E L                                            │
 // │   virtual machines · the ones there are, and the catalogue               │
 // │                                                                          │
-// │   github.com/andreumassanet/impasto                                      │
-// │                                                                          │
 // ╰──────────────────────────────────────────────────────────────────────────╯
 
 pragma ComponentBehavior: Bound

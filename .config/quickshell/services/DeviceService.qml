@@ -3,8 +3,6 @@
 // │   D E V I C E   S E R V I C E                                            │
 // │   batteries of connected devices · mice, keyboards, headsets, pads       │
 // │                                                                          │
-// │   github.com/andreumassanet/impasto                                      │
-// │                                                                          │
 // ╰──────────────────────────────────────────────────────────────────────────╯
 
 pragma Singleton

@@ -3,8 +3,6 @@
 // │   C   R   E   A   T   U   R   E       F   A   C   E                      │
 // │   the pet on a disc · sticker                                            │
 // │                                                                          │
-// │   github.com/andreumassanet/impasto                                      │
-// │                                                                          │
 // ╰──────────────────────────────────────────────────────────────────────────╯
 
 import QtQuick

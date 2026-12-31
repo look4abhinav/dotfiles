@@ -3,8 +3,6 @@
 // │   S E R V E R S   P A N E L                                              │
 // │   development servers · a row per port, opened, copied or stopped        │
 // │                                                                          │
-// │   github.com/andreumassanet/impasto                                      │
-// │                                                                          │
 // ╰──────────────────────────────────────────────────────────────────────────╯
 
 pragma ComponentBehavior: Bound

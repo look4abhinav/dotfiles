@@ -3,8 +3,6 @@
 // │   S   P   R   E   A   D                                                  │
 // │   layout for sticker faces · the sticker, then its tag                   │
 // │                                                                          │
-// │   github.com/andreumassanet/impasto                                      │
-// │                                                                          │
 // ╰──────────────────────────────────────────────────────────────────────────╯
 
 import QtQuick

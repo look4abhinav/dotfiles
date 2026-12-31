@@ -3,8 +3,6 @@
 // │   G A M E S   P A N E L                                                  │
 // │   arcade · the game shelf and the running game                           │
 // │                                                                          │
-// │   github.com/andreumassanet/impasto                                      │
-// │                                                                          │
 // ╰──────────────────────────────────────────────────────────────────────────╯
 
 import QtQuick

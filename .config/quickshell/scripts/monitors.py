@@ -5,8 +5,6 @@
 # │   M O N I T O R S                                                        │
 # │   monitor detection and saved layouts                                    │
 # │                                                                          │
-# │   github.com/andreumassanet/impasto                                      │
-# │                                                                          │
 # ╰──────────────────────────────────────────────────────────────────────────╯
 
 """Read Hyprland's monitors and apply a display profile to them.

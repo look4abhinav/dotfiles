@@ -3,8 +3,6 @@
 // │   K E Y B O A R D   S E R V I C E                                        │
 // │   the layout in use · read from hyprctl, followed by the event           │
 // │                                                                          │
-// │   github.com/andreumassanet/impasto                                      │
-// │                                                                          │
 // ╰──────────────────────────────────────────────────────────────────────────╯
 
 pragma Singleton

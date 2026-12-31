@@ -3,8 +3,6 @@
 // │   R E C O R D   D E T A I L                                              │
 // │   the record tile opened out · the newest takes and their folder         │
 // │                                                                          │
-// │   github.com/andreumassanet/impasto                                      │
-// │                                                                          │
 // ╰──────────────────────────────────────────────────────────────────────────╯
 
 import QtQuick

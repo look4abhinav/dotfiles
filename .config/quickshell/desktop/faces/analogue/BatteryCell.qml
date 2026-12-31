@@ -3,8 +3,6 @@
 // │   B   A   T   T   E   R   Y       C   E   L   L                          │
 // │   battery cell drawing                                                   │
 // │                                                                          │
-// │   github.com/andreumassanet/impasto                                      │
-// │                                                                          │
 // ╰──────────────────────────────────────────────────────────────────────────╯
 
 import QtQuick

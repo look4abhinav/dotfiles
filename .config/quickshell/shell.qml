@@ -3,8 +3,6 @@
 // │   S H E L L                                                              │
 // │   quickshell entry point · windows and top-level wiring                  │
 // │                                                                          │
-// │   github.com/andreumassanet/impasto                                      │
-// │                                                                          │
 // ╰──────────────────────────────────────────────────────────────────────────╯
 
 // Greyscale text: subpixel edges assume an opaque ground and fringe on a
@@ -787,7 +785,7 @@ ShellRoot {
 
     // ── IPC ─────────────────────────────────────────────────────────────────
     //
-    // Everything the impasto command and `qs ipc call` can reach. Every
+    // Everything the studio command and `qs ipc call` can reach. Every
     // palette push hangs off WallpaperService.applied, which only fires
     // inside this process, so the file manager's "Set as Wallpaper" comes in
     // here too:

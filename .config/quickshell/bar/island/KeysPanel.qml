@@ -3,8 +3,6 @@
 // │   K E Y S   P A N E L                                                    │
 // │   keybinding cheat sheet                                                 │
 // │                                                                          │
-// │   github.com/andreumassanet/impasto                                      │
-// │                                                                          │
 // ╰──────────────────────────────────────────────────────────────────────────╯
 
 import QtQuick
@@ -128,7 +126,7 @@ ColumnLayout {
         color: Theme.borderIn(QsWindow.window)
     }
 
-    // impasto's keys and the user's own, when there are any of the second.
+    // studio's keys and the user's own, when there are any of the second.
     SegmentedControl {
         visible: ShortcutService.sheetTabbed
         Layout.alignment: Qt.AlignHCenter

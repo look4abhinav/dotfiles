@@ -3,8 +3,6 @@
 // │   L I T   E D G E                                                        │
 // │   a glass edge lit from one side · full at two corners, faint at two     │
 // │                                                                          │
-// │   github.com/andreumassanet/impasto                                      │
-// │                                                                          │
 // ╰──────────────────────────────────────────────────────────────────────────╯
 
 pragma ComponentBehavior: Bound

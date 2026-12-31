@@ -5,8 +5,6 @@
 # │   G R E E T I N G                                                        │
 # │   animated fastfetch logo · four scenes in the active palette            │
 # │                                                                          │
-# │   github.com/andreumassanet/impasto                                      │
-# │                                                                          │
 # ╰──────────────────────────────────────────────────────────────────────────╯
 
 """The greeting's animated scenes, drawn pixel by pixel in the palette.

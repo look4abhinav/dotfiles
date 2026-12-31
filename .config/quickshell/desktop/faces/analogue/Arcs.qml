@@ -3,8 +3,6 @@
 // │   A   R   C   S                                                          │
 // │   signal strength arcs                                                   │
 // │                                                                          │
-// │   github.com/andreumassanet/impasto                                      │
-// │                                                                          │
 // ╰──────────────────────────────────────────────────────────────────────────╯
 
 import QtQuick

@@ -1,9 +1,7 @@
 // ╭──────────────────────────────────────────────────────────────────────────╮
 // │                                                                          │
 // │   C O M M A N D S                                                        │
-// │   the shell over ipc · what the impasto command calls                    │
-// │                                                                          │
-// │   github.com/andreumassanet/impasto                                      │
+// │   the shell over ipc · what the studio command calls                    │
 // │                                                                          │
 // ╰──────────────────────────────────────────────────────────────────────────╯
 
@@ -16,7 +14,7 @@ import Quickshell.Io
 import "./services"
 
 // One IPC target per noun, reached as `qs ipc call <target> <verb> <args>`
-// and, more kindly, as `impasto <target> <verb> <args>`. Every answer is a
+// and, more kindly, as `studio <target> <verb> <args>`. Every answer is a
 // line of JSON: `{"ok": true, ...}` or `{"error": "..."}`, so a script or an
 // assistant can read what happened and go on. Arguments arrive as strings;
 // an optional one arrives empty.
@@ -505,7 +503,7 @@ Scope {
 
         function set(id: string): string {
             if (!ThemeService.availableThemes.some(entry => entry.id === id))
-                return root.fail(`not a palette: "${id}" (impasto theme list)`)
+                return root.fail(`not a palette: "${id}" (studio theme list)`)
             ThemeService.setTheme(id)
             return root.ok({ palette: id })
         }

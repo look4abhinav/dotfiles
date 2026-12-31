@@ -3,8 +3,6 @@
 // │   J   O   Y   S   T   I   C   K                                          │
 // │   joystick drawing                                                       │
 // │                                                                          │
-// │   github.com/andreumassanet/impasto                                      │
-// │                                                                          │
 // ╰──────────────────────────────────────────────────────────────────────────╯
 
 import QtQuick

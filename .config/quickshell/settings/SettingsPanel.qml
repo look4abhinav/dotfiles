@@ -3,8 +3,6 @@
 // │   S E T T I N G S   P A N E L                                            │
 // │   sections on the left, one page at a time on the right                  │
 // │                                                                          │
-// │   github.com/andreumassanet/impasto                                      │
-// │                                                                          │
 // ╰──────────────────────────────────────────────────────────────────────────╯
 
 import QtQuick
@@ -155,7 +153,7 @@ Item {
     //
     // Where the help button takes each page, or one part of it, on the
     // documentation site. Keyed "section" or "section/part".
-    readonly property string guideRoot: "https://andreumassanet.github.io/impasto-docs/"
+    readonly property string guideRoot: ""
     readonly property var guides: ({
         "bar": "shell/bar/",
         "bar/layout": "shell/bar/#arranging",
@@ -185,8 +183,9 @@ Item {
         "system/machine": "shell/settings/#language"
     })
 
-    readonly property string guide: root.guideRoot
-        + (root.guides[`${root.section}/${root.tab}`] ?? root.guides[root.section] ?? "")
+    readonly property string guide: root.guideRoot !== ""
+        ? root.guideRoot + (root.guides[`${root.section}/${root.tab}`] ?? root.guides[root.section] ?? "")
+        : ""
 
     // ── NAVIGATION ──────────────────────────────────────────────────────────
     //
@@ -322,7 +321,7 @@ Item {
 
                         Text {
                             anchors.verticalCenter: parent.verticalCenter
-                            text: "impasto"
+                            text: "studio"
                             font.family: Theme.fontSignature
                             font.pixelSize: 28
                             color: Theme.text
@@ -512,6 +511,7 @@ Item {
                 IconButton {
                     icon: "󰋗"
                     iconSize: 13
+                    visible: root.guide !== ""
                     onClicked: Qt.openUrlExternally(root.guide)
                 }
 

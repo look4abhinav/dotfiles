@@ -3,8 +3,6 @@
 // │   S Y S T E M   S E C T I O N                                            │
 // │   system · profiles, machine info and reset                              │
 // │                                                                          │
-// │   github.com/andreumassanet/impasto                                      │
-// │                                                                          │
 // ╰──────────────────────────────────────────────────────────────────────────╯
 
 import QtQuick
@@ -259,7 +257,7 @@ SettingsSection {
                 Text {
                     anchors.horizontalCenter: parent.horizontalCenter
                     topPadding: 6
-                    text: "impasto"
+                    text: "studio"
                     font.family: Theme.fontSignature
                     font.pixelSize: 30
                     color: Theme.text
@@ -276,7 +274,7 @@ SettingsSection {
                 Text {
                     anchors.horizontalCenter: parent.horizontalCenter
                     topPadding: 4
-                    text: "github.com/andreumassanet/impasto"
+                    text: "github.com/look4abhinav/dotfiles"
                     font.family: Theme.fontMono
                     font.pixelSize: Theme.fontSizeLabel
                     color: repoMouse.containsMouse ? Theme.accent : Theme.textMuted
@@ -290,7 +288,7 @@ SettingsSection {
                         hoverEnabled: true
                         cursorShape: Qt.PointingHandCursor
                         onClicked: Qt.openUrlExternally(
-                            "https://github.com/andreumassanet/impasto")
+                            "https://github.com/look4abhinav/dotfiles")
                     }
                 }
             }
@@ -315,8 +313,8 @@ SettingsSection {
 
         SettingGroup {
             title: Tr.t("Updates")
-            note: Tr.t("impasto itself, not the packages it runs.")
-            hint: Tr.t("Update pulls the checkout impasto was installed from and runs the installer again in a terminal, where its questions and your password stay visible.")
+            note: Tr.t("studio itself, not the packages it runs.")
+            hint: Tr.t("Update pulls the checkout studio was installed from and runs the installer again in a terminal, where its questions and your password stay visible.")
 
             SettingRow {
                 label: Tr.t("Check for updates")
@@ -412,8 +410,8 @@ SettingsSection {
         // files are gathered by folder: forty wallpapers are one line.
         SettingGroup {
             title: Tr.t("Changed files")
-            note: Tr.t("impasto's own files, as you left them.")
-            hint: Tr.t("Updates leave a file you deleted deleted, and a file you edited as you edited it, with any newer version beside it as .new. Restore puts impasto's version back; yours, if there was one, is kept in ~/.local/state/impasto/backups.")
+            note: Tr.t("studio's own files, as you left them.")
+            hint: Tr.t("Updates leave a file you deleted deleted, and a file you edited as you edited it, with any newer version beside it as .new. Restore puts studio's version back; yours, if there was one, is kept in ~/.local/state/studio/backups.")
 
             SettingRow {
                 label: Tr.t("Changed files")

@@ -5,8 +5,6 @@
 # │   W E A T H E R                                                          │
 # │   current weather and forecast                                           │
 # │                                                                          │
-# │   github.com/andreumassanet/impasto                                      │
-# │                                                                          │
 # ╰──────────────────────────────────────────────────────────────────────────╯
 
 """One wttr.in reading, reduced to what the weather card shows.
@@ -102,7 +100,7 @@ def fetch(place):
 
 # "u" (°F, mph, inHg, miles) or "m" (°C, km/h, hPa, km), from the shell's
 # weatherUnits setting. wttr.in's JSON carries both.
-US = os.environ.get("IMPASTO_WEATHER_UNITS") == "u"
+US = os.environ.get("STUDIO_WEATHER_UNITS") == "u"
 DEG = "F" if US else "C"
 
 

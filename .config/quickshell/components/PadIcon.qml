@@ -3,8 +3,6 @@
 // │   P A D   I C O N                                                        │
 // │   a scratchpad's icon · an application, an image or a glyph              │
 // │                                                                          │
-// │   github.com/andreumassanet/impasto                                      │
-// │                                                                          │
 // ╰──────────────────────────────────────────────────────────────────────────╯
 
 import QtQuick

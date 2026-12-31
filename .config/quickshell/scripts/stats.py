@@ -5,8 +5,6 @@
 # │   S T A T S                                                              │
 # │   one snapshot of what the machine is doing                              │
 # │                                                                          │
-# │   github.com/andreumassanet/impasto                                      │
-# │                                                                          │
 # ╰──────────────────────────────────────────────────────────────────────────╯
 
 """CPU, memory, disk, network and temperature from /proc and /sys.

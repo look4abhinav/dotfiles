@@ -3,8 +3,6 @@
 // │   D A Y   T A S K S                                                      │
 // │   one day's tasks                                                        │
 // │                                                                          │
-// │   github.com/andreumassanet/impasto                                      │
-// │                                                                          │
 // ╰──────────────────────────────────────────────────────────────────────────╯
 
 import QtQuick

@@ -3,8 +3,6 @@
 // │   B A R                                                                  │
 // │   the bar · the island and its two sides, in three styles                │
 // │                                                                          │
-// │   github.com/andreumassanet/impasto                                      │
-// │                                                                          │
 // ╰──────────────────────────────────────────────────────────────────────────╯
 
 import QtQuick
@@ -47,7 +45,7 @@ PanelWindow {
 
     // Named for the blur behind it (`windowrules.lua`), which shows only
     // through a ground that is not solid.
-    WlrLayershell.namespace: "impasto-bar"
+    WlrLayershell.namespace: "studio-bar"
     // A request for root rises over a full-screen window, which covers the
     // top layer; the bar goes back down once it is answered. So does a
     // volume or brightness readout on a covered screen, held up until the

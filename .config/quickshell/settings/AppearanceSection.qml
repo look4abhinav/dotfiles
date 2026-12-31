@@ -3,8 +3,6 @@
 // │   A P P E A R A N C E   S E C T I O N                                    │
 // │   appearance · palette, windows, fonts and motion                        │
 // │                                                                          │
-// │   github.com/andreumassanet/impasto                                      │
-// │                                                                          │
 // ╰──────────────────────────────────────────────────────────────────────────╯
 
 import QtQuick

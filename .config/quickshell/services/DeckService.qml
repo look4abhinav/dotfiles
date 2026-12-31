@@ -4,8 +4,6 @@
 // │   edge notes · tab positions and contents                                │
 // │   hand                                                                   │
 // │                                                                          │
-// │   github.com/andreumassanet/impasto                                      │
-// │                                                                          │
 // ╰──────────────────────────────────────────────────────────────────────────╯
 
 pragma Singleton

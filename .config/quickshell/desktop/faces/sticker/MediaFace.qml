@@ -3,8 +3,6 @@
 // │   M   E   D   I   A       F   A   C   E                                  │
 // │   the record as a round sticker, and its buttons                         │
 // │                                                                          │
-// │   github.com/andreumassanet/impasto                                      │
-// │                                                                          │
 // ╰──────────────────────────────────────────────────────────────────────────╯
 
 import QtQuick

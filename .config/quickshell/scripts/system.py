@@ -5,8 +5,6 @@
 # │   S Y S T E M                                                            │
 # │   live system state · brightness, audio, radios                          │
 # │                                                                          │
-# │   github.com/andreumassanet/impasto                                      │
-# │                                                                          │
 # ╰──────────────────────────────────────────────────────────────────────────╯
 
 """Read and toggle the radios, and read the power profile.

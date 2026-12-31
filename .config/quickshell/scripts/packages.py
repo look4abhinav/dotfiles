@@ -4,8 +4,6 @@
 # │   P A C K A G E S                                                        │
 # │   package queries · pacman and the aur, read only                        │
 # │                                                                          │
-# │   github.com/andreumassanet/impasto                                      │
-# │                                                                          │
 # ╰──────────────────────────────────────────────────────────────────────────╯
 
 """Read the package database and search the repositories and the AUR.
@@ -143,7 +141,7 @@ def repositories(term, into):
 
 
 def fetch(url):
-    request = urllib.request.Request(url, headers={"User-Agent": "impasto"})
+    request = urllib.request.Request(url, headers={"User-Agent": "studio"})
     with urllib.request.urlopen(request, timeout=AUR_TIMEOUT) as response:
         return json.load(response)
 

@@ -3,8 +3,6 @@
 // │   S H O R T C U T   S E R V I C E                                        │
 // │   keybindings per profile · reading and rebinding                        │
 // │                                                                          │
-// │   github.com/andreumassanet/impasto                                      │
-// │                                                                          │
 // ╰──────────────────────────────────────────────────────────────────────────╯
 
 pragma Singleton
@@ -386,7 +384,7 @@ Singleton {
         return key.startsWith("XF86") ? key.slice(4) : key
     }
 
-    // impasto's own descriptions read `Category · Action`; what a user's
+    // studio's own descriptions read `Category · Action`; what a user's
     // config adds usually reads `Category: Action`, or has no category. The
     // separator tells the two apart, and the second form is read as a
     // category too rather than piled under "Other".
@@ -400,7 +398,7 @@ Singleton {
         return { category: "Other", action: text, origin: "custom" }
     }
 
-    // Every group, impasto's and the user's apart even when they share a
+    // Every group, studio's and the user's apart even when they share a
     // category's name.
     readonly property var sheetAll: {
         const groups = ({})
@@ -458,7 +456,7 @@ Singleton {
         }))
     }
 
-    // With keys of the user's own, the sheet is on two tabs, impasto's and
+    // With keys of the user's own, the sheet is on two tabs, studio's and
     // theirs; without, it is one list and there are no tabs.
     readonly property bool sheetTabbed: root.sheetAll.some(group => group.origin === "custom")
     property string sheetTab: "core"
@@ -473,7 +471,7 @@ Singleton {
 
     // The tabs, labelled with their counts.
     readonly property var sheetTabs: [
-        { id: "core", label: `impasto · ${root.tabCount("core")}` },
+        { id: "core", label: `studio · ${root.tabCount("core")}` },
         { id: "custom", label: `${Tr.t("Yours")} · ${root.tabCount("custom")}` }
     ]
 

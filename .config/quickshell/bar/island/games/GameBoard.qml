@@ -3,8 +3,6 @@
 // │   G A M E   B O A R D                                                    │
 // │   loads a game by id and gives it the keyboard                           │
 // │                                                                          │
-// │   github.com/andreumassanet/impasto                                      │
-// │                                                                          │
 // ╰──────────────────────────────────────────────────────────────────────────╯
 
 import QtQuick

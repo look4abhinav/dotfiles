@@ -4,8 +4,6 @@
 # │   R E C O R D                                                            │
 # │   screen recording · start, monitor and stop                             │
 # │                                                                          │
-# │   github.com/andreumassanet/impasto                                      │
-# │                                                                          │
 # ╰──────────────────────────────────────────────────────────────────────────╯
 
 """Screen recording: start, stop and report status.
@@ -41,15 +39,15 @@ STAMP = "%Y-%m-%d-%H%M%S"
 
 
 def suffix():
-    """What follows the time in a saved file's name: `_impasto`, so the
+    """What follows the time in a saved file's name: `_studio`, so the
     shell's own can be told apart, unless the shell passes another in
-    $IMPASTO_CAPTURE_SUFFIX, empty for the time alone."""
-    return os.environ.get("IMPASTO_CAPTURE_SUFFIX", "_impasto")
+    $STUDIO_CAPTURE_SUFFIX, empty for the time alone."""
+    return os.environ.get("STUDIO_CAPTURE_SUFFIX", "_studio")
 
 
 # Where the pid and the path live while a take is running. The runtime
 # directory, so a reboot cannot leave a stale one behind.
-STATE = "impasto-recording.json"
+STATE = "studio-recording.json"
 
 
 def run(command, **kwargs):
@@ -103,9 +101,9 @@ def encoders():
 
 
 def directory():
-    """Where recordings go: $IMPASTO_RECORDINGS (set in `env.lua`), then the
+    """Where recordings go: $STUDIO_RECORDINGS (set in `env.lua`), then the
     XDG videos directory, then $HOME."""
-    value = os.environ.get("IMPASTO_RECORDINGS")
+    value = os.environ.get("STUDIO_RECORDINGS")
     if value:
         return Path(value).expanduser()
     if shutil.which("xdg-user-dir"):

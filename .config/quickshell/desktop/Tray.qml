@@ -3,8 +3,6 @@
 // │   T   R   A   Y                                                          │
 // │   widget tray · drag modules onto the grid                               │
 // │                                                                          │
-// │   github.com/andreumassanet/impasto                                      │
-// │                                                                          │
 // ╰──────────────────────────────────────────────────────────────────────────╯
 
 import QtQuick

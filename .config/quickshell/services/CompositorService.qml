@@ -3,8 +3,6 @@
 // │   C O M P O S I T O R   S E R V I C E                                    │
 // │   hyprland options, for this session                                     │
 // │                                                                          │
-// │   github.com/andreumassanet/impasto                                      │
-// │                                                                          │
 // ╰──────────────────────────────────────────────────────────────────────────╯
 
 pragma Singleton
@@ -413,9 +411,9 @@ Singleton {
     // with it, as the edge of a pane blurs what is under it.
     function applyGround(): void {
         root.groundSetter.command = ["hyprctl", "eval",
-            `hl.layer_rule({ name = "impasto-bar-blur", match = { namespace = "^(impasto-bar)$" }, blur = true, ignore_alpha = 0.12, enabled = ${
+            `hl.layer_rule({ name = "studio-bar-blur", match = { namespace = "^(studio-bar)$" }, blur = true, ignore_alpha = 0.12, enabled = ${
                 Theme.solid || SettingsService.gameMode ? "false" : "true"} }) `
-            + `hl.layer_rule({ name = "impasto-dock-blur", match = { namespace = "^(impasto-dock)$" }, blur = true, ignore_alpha = 0.12, enabled = ${
+            + `hl.layer_rule({ name = "studio-dock-blur", match = { namespace = "^(studio-dock)$" }, blur = true, ignore_alpha = 0.12, enabled = ${
                 root.dockSeeThrough && !SettingsService.gameMode ? "true" : "false"} })`]
         root.groundSetter.running = true
     }

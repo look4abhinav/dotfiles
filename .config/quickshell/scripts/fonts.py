@@ -5,8 +5,6 @@
 # │   F O N T S                                                              │
 # │   installed typefaces, split into monospace and the rest                 │
 # │                                                                          │
-# │   github.com/andreumassanet/impasto                                      │
-# │                                                                          │
 # ╰──────────────────────────────────────────────────────────────────────────╯
 
 """List the installed font families, split into monospace and the rest.

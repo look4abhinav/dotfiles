@@ -3,8 +3,6 @@
 // │   F   A   D   E   R                                                      │
 // │   fader drawing for levels                                               │
 // │                                                                          │
-// │   github.com/andreumassanet/impasto                                      │
-// │                                                                          │
 // ╰──────────────────────────────────────────────────────────────────────────╯
 
 import QtQuick

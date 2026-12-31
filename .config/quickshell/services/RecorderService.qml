@@ -3,8 +3,6 @@
 // │   R E C O R D E R   S E R V I C E                                        │
 // │   screen recording state and elapsed time                                │
 // │                                                                          │
-// │   github.com/andreumassanet/impasto                                      │
-// │                                                                          │
 // ╰──────────────────────────────────────────────────────────────────────────╯
 
 pragma Singleton
@@ -83,7 +81,7 @@ Singleton {
     // listed at once.
     readonly property FolderListModel takes: FolderListModel {
         folder: root.directory === "" ? "" : DesktopService.urlOf(root.directory)
-        nameFilters: ["????-??-??-??????_impasto.mp4", "????-??-??-??????.mp4"]
+        nameFilters: ["????-??-??-??????_studio.mp4", "????-??-??-??????.mp4"]
         showDirs: false
         sortField: FolderListModel.Name
         sortReversed: true
@@ -140,7 +138,7 @@ Singleton {
 
     readonly property Process action: Process {
         // What follows the time in a saved file's name.
-        environment: ({ IMPASTO_CAPTURE_SUFFIX: SettingsService.captureSuffix })
+        environment: ({ STUDIO_CAPTURE_SUFFIX: SettingsService.captureSuffix })
         stdout: StdioCollector {
             onStreamFinished: root.ingest(text)
         }

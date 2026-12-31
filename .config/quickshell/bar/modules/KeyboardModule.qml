@@ -3,8 +3,6 @@
 // │   K E Y B O A R D   M O D U L E                                          │
 // │   the layouts the keyboard has · one row each, a click switches          │
 // │                                                                          │
-// │   github.com/andreumassanet/impasto                                      │
-// │                                                                          │
 // ╰──────────────────────────────────────────────────────────────────────────╯
 
 import QtQuick

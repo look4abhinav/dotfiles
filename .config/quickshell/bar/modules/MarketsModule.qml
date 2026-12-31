@@ -3,8 +3,6 @@
 // │   M A R K E T S   M O D U L E                                            │
 // │   a watchlist · the first pair charted, the rest under it                │
 // │                                                                          │
-// │   github.com/andreumassanet/impasto                                      │
-// │                                                                          │
 // ╰──────────────────────────────────────────────────────────────────────────╯
 
 import QtQuick

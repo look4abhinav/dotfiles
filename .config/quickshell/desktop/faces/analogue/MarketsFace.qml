@@ -3,8 +3,6 @@
 // │   M A R K E T S   F A C E                                                │
 // │   a watchlist · the first pair on a chart recorder                       │
 // │                                                                          │
-// │   github.com/andreumassanet/impasto                                      │
-// │                                                                          │
 // ╰──────────────────────────────────────────────────────────────────────────╯
 
 import QtQuick

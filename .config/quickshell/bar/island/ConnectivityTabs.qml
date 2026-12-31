@@ -3,8 +3,6 @@
 // │   C O N N E C T I V I T Y   T A B S                                      │
 // │   bluetooth, wi-fi and sound as tabs of one panel                        │
 // │                                                                          │
-// │   github.com/andreumassanet/impasto                                      │
-// │                                                                          │
 // ╰──────────────────────────────────────────────────────────────────────────╯
 
 import QtQuick

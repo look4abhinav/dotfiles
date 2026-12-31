@@ -3,8 +3,6 @@
 // │   S   T   I   C   K   E   R                                              │
 // │   sticker widget theme · coloured die-cut stickers per module            │
 // │                                                                          │
-// │   github.com/andreumassanet/impasto                                      │
-// │                                                                          │
 // ╰──────────────────────────────────────────────────────────────────────────╯
 
 import QtQuick

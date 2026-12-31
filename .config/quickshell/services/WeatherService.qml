@@ -3,8 +3,6 @@
 // │   W E A T H E R   S E R V I C E                                          │
 // │   weather · current conditions and forecast                              │
 // │                                                                          │
-// │   github.com/andreumassanet/impasto                                      │
-// │                                                                          │
 // ╰──────────────────────────────────────────────────────────────────────────╯
 
 pragma Singleton
@@ -157,7 +155,7 @@ Singleton {
 
     readonly property Process query: Process {
         // Read by the script: "m" for °C and km/h, "u" for °F and mph.
-        environment: ({ IMPASTO_WEATHER_UNITS: SettingsService.weatherUnits })
+        environment: ({ STUDIO_WEATHER_UNITS: SettingsService.weatherUnits })
         command: {
             const line = [Quickshell.shellPath("scripts/weather.py")]
             return root.wanted === "" ? line : line.concat([root.wanted])

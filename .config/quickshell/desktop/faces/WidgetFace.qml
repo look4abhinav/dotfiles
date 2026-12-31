@@ -3,8 +3,6 @@
 // │   W   I   D   G   E   T       F   A   C   E                              │
 // │   the grid every family is laid out on                                   │
 // │                                                                          │
-// │   github.com/andreumassanet/impasto                                      │
-// │                                                                          │
 // ╰──────────────────────────────────────────────────────────────────────────╯
 
 import QtQuick

@@ -3,8 +3,6 @@
 // │   K E Y S   W I N D O W                                                  │
 // │   every key in cards, in a window of its own                             │
 // │                                                                          │
-// │   github.com/andreumassanet/impasto                                      │
-// │                                                                          │
 // ╰──────────────────────────────────────────────────────────────────────────╯
 
 import QtQuick
@@ -90,7 +88,7 @@ FloatingWindow {
                     color: Theme.text
                 }
 
-                // impasto's keys and the user's own, when there are any of
+                // studio's keys and the user's own, when there are any of
                 // the second.
                 SegmentedControl {
                     visible: ShortcutService.sheetTabbed

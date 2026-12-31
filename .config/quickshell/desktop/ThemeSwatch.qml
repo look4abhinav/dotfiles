@@ -3,8 +3,6 @@
 // │   T   H   E   M   E       S   W   A   T   C   H                          │
 // │   widget theme preview · a live clock in that theme                      │
 // │                                                                          │
-// │   github.com/andreumassanet/impasto                                      │
-// │                                                                          │
 // ╰──────────────────────────────────────────────────────────────────────────╯
 
 import QtQuick

@@ -3,8 +3,6 @@
 // │   C   A   L   E   N   D   A   R       F   A   C   E                      │
 // │   wall calendar · day, week and month views                              │
 // │                                                                          │
-// │   github.com/andreumassanet/impasto                                      │
-// │                                                                          │
 // ╰──────────────────────────────────────────────────────────────────────────╯
 
 import QtQuick

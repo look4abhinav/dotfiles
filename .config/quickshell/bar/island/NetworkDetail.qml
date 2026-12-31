@@ -3,8 +3,6 @@
 // │   N E T W O R K   D E T A I L                                            │
 // │   wifi networks in range                                                 │
 // │                                                                          │
-// │   github.com/andreumassanet/impasto                                      │
-// │                                                                          │
 // ╰──────────────────────────────────────────────────────────────────────────╯
 
 import QtQuick

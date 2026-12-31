@@ -3,8 +3,6 @@
 // │   C A M E R A   P A N E L                                                │
 // │   camera effects · the picture calls see, its effect and its reactions   │
 // │                                                                          │
-// │   github.com/andreumassanet/impasto                                      │
-// │                                                                          │
 // ╰──────────────────────────────────────────────────────────────────────────╯
 
 pragma ComponentBehavior: Bound
@@ -173,7 +171,7 @@ ColumnLayout {
                     CaptureSession {
                         camera: Camera {
                             cameraDevice: media.videoInputs.find(
-                                device => device.description === "impasto camera") ?? null
+                                device => device.description === "studio camera") ?? null
                             active: cameraDevice !== null
                         }
                         videoOutput: output
@@ -453,7 +451,7 @@ ColumnLayout {
                 : CameraService.error !== "" ? CameraService.error
                 : CameraService.others.length > 0
                   ? `${Tr.t("In use by")} ${CameraService.others.map(name => name.charAt(0).toUpperCase() + name.slice(1)).join(", ")}`
-                : `${Tr.t("Pick")} “impasto camera” ${Tr.t("in any call")}`
+                : `${Tr.t("Pick")} “studio camera” ${Tr.t("in any call")}`
             font.family: Theme.fontFamily
             font.pixelSize: Theme.fontSizeSmall
             color: CameraService.error !== "" ? Theme.indicatorBad : Theme.textMuted

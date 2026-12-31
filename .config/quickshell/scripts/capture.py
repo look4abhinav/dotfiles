@@ -4,8 +4,6 @@
 # │   C A P T U R E                                                          │
 # │   screenshots · capture and crop                                         │
 # │                                                                          │
-# │   github.com/andreumassanet/impasto                                      │
-# │                                                                          │
 # ╰──────────────────────────────────────────────────────────────────────────╯
 
 """Screen capture: grab the whole screen, then crop and deliver.
@@ -33,10 +31,10 @@ STAMP = "%Y-%m-%d-%H%M%S"
 
 
 def suffix():
-    """What follows the time in a saved file's name: `_impasto`, so the
+    """What follows the time in a saved file's name: `_studio`, so the
     shell's own can be told apart, unless the shell passes another in
-    $IMPASTO_CAPTURE_SUFFIX, empty for the time alone."""
-    return os.environ.get("IMPASTO_CAPTURE_SUFFIX", "_impasto")
+    $STUDIO_CAPTURE_SUFFIX, empty for the time alone."""
+    return os.environ.get("STUDIO_CAPTURE_SUFFIX", "_studio")
 
 
 DESTINATIONS = ("file", "clipboard", "editor", "text")
@@ -68,10 +66,10 @@ def runtime():
 def directory():
     """Where saved captures go.
 
-    $IMPASTO_CAPTURES or $HYPRSHOT_DIR (both set in `env.lua`), then the XDG
+    $STUDIO_CAPTURES or $HYPRSHOT_DIR (both set in `env.lua`), then the XDG
     pictures directory, then $HOME.
     """
-    for key in ("IMPASTO_CAPTURES", "HYPRSHOT_DIR"):
+    for key in ("STUDIO_CAPTURES", "HYPRSHOT_DIR"):
         value = os.environ.get(key)
         if value:
             return Path(value).expanduser()
@@ -161,7 +159,7 @@ def take(output=""):
     """
     if not shutil.which("grim"):
         return {"error": "grim is not installed"}
-    handle, name = tempfile.mkstemp(prefix="impasto-grab-", suffix=".png",
+    handle, name = tempfile.mkstemp(prefix="studio-grab-", suffix=".png",
                                     dir=str(runtime()))
     os.close(handle)
     path = Path(name)
@@ -235,7 +233,7 @@ def cut_out(picture, geometry):
         return None
 
     x, y, width, height = box
-    cut = runtime() / f"impasto-cut-{datetime.now().strftime(STAMP)}.png"
+    cut = runtime() / f"studio-cut-{datetime.now().strftime(STAMP)}.png"
     # Without `+repage` the crop keeps the original canvas offset, and viewers
     # draw it inside a full-screen canvas.
     result = run([tool, str(picture), "-crop", f"{width}x{height}+{x}+{y}",

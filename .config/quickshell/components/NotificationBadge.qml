@@ -3,8 +3,6 @@
 // │   N O T I F I C A T I O N   B A D G E                                    │
 // │   the mark of the app that sent a notification                           │
 // │                                                                          │
-// │   github.com/andreumassanet/impasto                                      │
-// │                                                                          │
 // ╰──────────────────────────────────────────────────────────────────────────╯
 
 import QtQuick

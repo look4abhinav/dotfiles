@@ -4,8 +4,6 @@
 # │   C L I P B O A R D                                                      │
 # │   clipboard history · watch, store and restore                           │
 # │                                                                          │
-# │   github.com/andreumassanet/impasto                                      │
-# │                                                                          │
 # ╰──────────────────────────────────────────────────────────────────────────╯
 
 """Clipboard history: a watcher, a store, and restore.
@@ -298,7 +296,7 @@ def wipe():
 
 def watcher_pidfile():
     runtime = os.environ.get("XDG_RUNTIME_DIR") or "/tmp"
-    return Path(runtime) / "impasto-clipboard.pid"
+    return Path(runtime) / "studio-clipboard.pid"
 
 
 def displace():

@@ -3,8 +3,6 @@
 // │   T R                                                                    │
 // │   singleton · what language the shell speaks                             │
 // │                                                                          │
-// │   github.com/andreumassanet/impasto                                      │
-// │                                                                          │
 // ╰──────────────────────────────────────────────────────────────────────────╯
 
 pragma Singleton
@@ -162,7 +160,7 @@ QtObject {
             "The screenshots, recordings and camera photos the shell saves, named by the time they were taken.":
                 "Las capturas, grabaciones y fotos de la cámara que guarda el shell, con el nombre de la hora en que se hicieron.",
             "File names": "Nombre de los archivos",
-            "Time and impasto": "Hora e impasto",
+            "Time and studio": "Hora y studio",
             "Time alone": "Solo la hora",
             "Every keybinding, the shell's and Hyprland's.":
                 "Todos los atajos, los del shell y los de Hyprland.",
@@ -1192,10 +1190,10 @@ QtObject {
             "% in use": "% en uso",
             "since boot": "desde el arranque",
 
-            "impasto itself, not the packages it runs.":
-                "impasto en sí, no los paquetes que usa.",
-            "Update pulls the checkout impasto was installed from and runs the installer again in a terminal, where its questions and your password stay visible.":
-                "Actualizar descarga el repositorio del que se instaló impasto y vuelve a ejecutar el instalador en una terminal, donde se ven sus preguntas y tu contraseña.",
+            "studio itself, not the packages it runs.":
+                "studio en sí, no los paquetes que usa.",
+            "Update pulls the checkout studio was installed from and runs the installer again in a terminal, where its questions and your password stay visible.":
+                "Actualizar descarga el repositorio del que se instaló studio y vuelve a ejecutar el instalador en una terminal, donde se ven sus preguntas y tu contraseña.",
             "Check for updates": "Buscar actualizaciones",
             "Check": "Buscar",
             "Checking…": "Buscando…",
@@ -1215,10 +1213,10 @@ QtObject {
             "more": "más",
 
             "Changed files": "Archivos cambiados",
-            "impasto's own files, as you left them.":
-                "Los archivos de impasto, tal como los dejaste.",
-            "Updates leave a file you deleted deleted, and a file you edited as you edited it, with any newer version beside it as .new. Restore puts impasto's version back; yours, if there was one, is kept in ~/.local/state/impasto/backups.":
-                "Las actualizaciones no vuelven a poner un archivo que borraste, ni tocan uno que editaste: si hay una versión nueva, la dejan al lado como .new. Restaurar vuelve a poner la versión de impasto; la tuya, si la había, se guarda en ~/.local/state/impasto/backups.",
+            "studio's own files, as you left them.":
+                "Los archivos de studio, tal como los dejaste.",
+            "Updates leave a file you deleted deleted, and a file you edited as you edited it, with any newer version beside it as .new. Restore puts studio's version back; yours, if there was one, is kept in ~/.local/state/studio/backups.":
+                "Las actualizaciones no vuelven a poner un archivo que borraste, ni tocan uno que editaste: si hay una versión nueva, la dejan al lado como .new. Restaurar vuelve a poner la versión de studio; la tuya, si la había, se guarda en ~/.local/state/studio/backups.",
             "No checkout to restore from": "No hay repositorio del que restaurar",
             "Every file as installed": "Todo como se instaló",
             "file edited": "archivo editado",
@@ -1754,8 +1752,8 @@ QtObject {
             "Exported %1": "Exportado %1",
             "Could not write that file": "No se pudo escribir ese archivo",
             "Could not read that file": "No se pudo leer ese archivo",
-            "Not an impasto profile": "No es un perfil de impasto",
-            "Made by a newer impasto": "Hecho con un impasto más nuevo",
+            "Not an studio profile": "No es un perfil de studio",
+            "Made by a newer studio": "Hecho con un studio más nuevo",
             "Imported %1 · %2 left out": "Importado %1 · %2 omitidos",
             "Imported %1": "Importado %1",
             "Recorded %1": "Grabado %1",

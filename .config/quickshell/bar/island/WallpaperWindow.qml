@@ -7,7 +7,7 @@ import "../../theme"
 import "../../components"
 import "../../services"
 
-// Full-size floating wallpaper gallery using impasto's adaptive palette and
+// Full-size floating wallpaper gallery using studio's adaptive palette and
 // WallpaperService backend (awww + mpvpaper).
 FloatingWindow {
     id: root

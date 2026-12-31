@@ -3,8 +3,6 @@
 // │   P A C K A G E S   S E R V I C E                                        │
 // │   installed, pending, and found · pacman and the AUR, read here          │
 // │                                                                          │
-// │   github.com/andreumassanet/impasto                                      │
-// │                                                                          │
 // ╰──────────────────────────────────────────────────────────────────────────╯
 
 pragma Singleton
@@ -237,7 +235,7 @@ Singleton {
     function open(command: var): void {
         if (root.terminal.running)
             return
-        root.terminal.command = ["ghostty", "--class=com.impasto.packages",
+        root.terminal.command = ["ghostty", "--class=com.studio.packages",
                                  `--title=${command.join(" ")}`,
                                  "-e", "sh", "-c", root.holdScript, "sh"].concat(command)
         root.terminal.running = true

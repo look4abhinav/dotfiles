@@ -3,8 +3,6 @@
 // │   P   A   L   E   T   T   E       B   O   A   R   D                      │
 // │   palette board · the project mark in the active colours                 │
 // │                                                                          │
-// │   github.com/andreumassanet/impasto                                      │
-// │                                                                          │
 // ╰──────────────────────────────────────────────────────────────────────────╯
 
 import QtQuick

@@ -3,8 +3,6 @@
 // │   O S K   K E Y                                                          │
 // │   on-screen keyboard · one key, its label and what a press sends         │
 // │                                                                          │
-// │   github.com/andreumassanet/impasto                                      │
-// │                                                                          │
 // ╰──────────────────────────────────────────────────────────────────────────╯
 
 import QtQuick

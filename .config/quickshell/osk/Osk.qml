@@ -3,8 +3,6 @@
 // │   O S K                                                                  │
 // │   on-screen keyboard · a full keyboard along the bottom edge             │
 // │                                                                          │
-// │   github.com/andreumassanet/impasto                                      │
-// │                                                                          │
 // ╰──────────────────────────────────────────────────────────────────────────╯
 
 pragma ComponentBehavior: Bound
@@ -64,7 +62,7 @@ PanelWindow {
     exclusiveZone: OskService.pinned ? board.height + Theme.desktopGutter : 0
     color: "transparent"
     WlrLayershell.layer: WlrLayer.Overlay
-    WlrLayershell.namespace: "impasto-osk"
+    WlrLayershell.namespace: "studio-osk"
     WlrLayershell.keyboardFocus: WlrKeyboardFocus.None
     mask: Region { item: board }
 

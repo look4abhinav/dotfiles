@@ -3,8 +3,6 @@
 // │   T H E M E   S E R V I C E                                              │
 // │   active palette · persistence and adaptive colours                      │
 // │                                                                          │
-// │   github.com/andreumassanet/impasto                                      │
-// │                                                                          │
 // ╰──────────────────────────────────────────────────────────────────────────╯
 
 pragma Singleton
@@ -127,7 +125,7 @@ QtObject {
     // The applications to write, as the shell holds them, ahead of the
     // settings file's next write.
     readonly property Process terminalProcess: Process {
-        environment: ({ IMPASTO_THEME_TARGETS: root.themeTargets })
+        environment: ({ STUDIO_THEME_TARGETS: root.themeTargets })
         onExited: {
             const colors = root.pendingColors
             root.pendingColors = null

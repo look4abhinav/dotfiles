@@ -3,8 +3,6 @@
 // │   C O V E R   A R T                                                      │
 // │   the playing cover, in the one shape the shell uses                     │
 // │                                                                          │
-// │   github.com/andreumassanet/impasto                                      │
-// │                                                                          │
 // ╰──────────────────────────────────────────────────────────────────────────╯
 
 import QtQuick

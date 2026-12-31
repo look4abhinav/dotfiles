@@ -3,8 +3,6 @@
 // │   D O C K   M E N U                                                      │
 // │   one application's windows · and what can be done to it                 │
 // │                                                                          │
-// │   github.com/andreumassanet/impasto                                      │
-// │                                                                          │
 // ╰──────────────────────────────────────────────────────────────────────────╯
 
 import QtQuick

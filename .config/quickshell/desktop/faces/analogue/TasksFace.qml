@@ -3,8 +3,6 @@
 // │   T   A   S   K   S       F   A   C   E                                  │
 // │   tasks on a clipboard · the next few                                    │
 // │                                                                          │
-// │   github.com/andreumassanet/impasto                                      │
-// │                                                                          │
 // ╰──────────────────────────────────────────────────────────────────────────╯
 
 import QtQuick

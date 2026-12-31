@@ -3,8 +3,6 @@
 // │   P   A   R   C   E   L                                                  │
 // │   the updates as a parcel · the count written on the label               │
 // │                                                                          │
-// │   github.com/andreumassanet/impasto                                      │
-// │                                                                          │
 // ╰──────────────────────────────────────────────────────────────────────────╯
 
 import QtQuick

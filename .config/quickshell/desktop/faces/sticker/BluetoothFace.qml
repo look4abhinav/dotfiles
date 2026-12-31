@@ -3,8 +3,6 @@
 // │   B   L   U   E   T   O   O   T   H       F   A   C   E                  │
 // │   the rune on a sticker, with the devices counted                        │
 // │                                                                          │
-// │   github.com/andreumassanet/impasto                                      │
-// │                                                                          │
 // ╰──────────────────────────────────────────────────────────────────────────╯
 
 import QtQuick

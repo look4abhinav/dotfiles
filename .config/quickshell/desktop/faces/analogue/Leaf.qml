@@ -3,8 +3,6 @@
 // │   L   E   A   F                                                          │
 // │   calendar leaf drawing                                                  │
 // │                                                                          │
-// │   github.com/andreumassanet/impasto                                      │
-// │                                                                          │
 // ╰──────────────────────────────────────────────────────────────────────────╯
 
 import QtQuick

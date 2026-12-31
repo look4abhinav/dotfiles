@@ -3,8 +3,6 @@
 // │   W   I   D   G   E   T                                                  │
 // │   one module on the wallpaper · one square of the grid                   │
 // │                                                                          │
-// │   github.com/andreumassanet/impasto                                      │
-// │                                                                          │
 // ╰──────────────────────────────────────────────────────────────────────────╯
 
 import QtQuick

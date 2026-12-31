@@ -3,8 +3,6 @@
 // │   P E T   P A P E R                                                      │
 // │   the pet cut flat · two tones, a hard edge between them                 │
 // │                                                                          │
-// │   github.com/andreumassanet/impasto                                      │
-// │                                                                          │
 // ╰──────────────────────────────────────────────────────────────────────────╯
 
 import QtQuick

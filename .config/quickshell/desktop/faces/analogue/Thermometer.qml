@@ -3,8 +3,6 @@
 // │   T   H   E   R   M   O   M   E   T   E   R                              │
 // │   thermometer drawing                                                    │
 // │                                                                          │
-// │   github.com/andreumassanet/impasto                                      │
-// │                                                                          │
 // ╰──────────────────────────────────────────────────────────────────────────╯
 
 import QtQuick

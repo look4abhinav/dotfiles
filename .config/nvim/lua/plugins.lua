@@ -16,20 +16,20 @@ if not vim.uv.fs_stat(lazypath) then
 end
 vim.opt.rtp:prepend(lazypath)
 
--- Load impasto's live palette when present on desktop; fall back to Catppuccin Mocha on headless hosts.
+-- Load studio's live palette when present on desktop; fall back to Catppuccin Mocha on headless hosts.
 local state_dir = vim.env.XDG_STATE_HOME or (vim.env.HOME .. "/.local/state")
-local impasto_rtp = state_dir .. "/quickshell/nvim"
-local use_impasto = vim.fn.filereadable(impasto_rtp .. "/colors/impasto.lua") == 1
-if use_impasto then
-    vim.opt.rtp:prepend(impasto_rtp)
-    vim.cmd.colorscheme("impasto")
+local studio_rtp = state_dir .. "/quickshell/nvim"
+local use_studio = vim.fn.filereadable(studio_rtp .. "/colors/studio.lua") == 1
+if use_studio then
+    vim.opt.rtp:prepend(studio_rtp)
+    vim.cmd.colorscheme("studio")
 end
 
 require("lazy").setup({
     {
         "catppuccin/nvim",
         name = "catppuccin",
-        lazy = use_impasto,
+        lazy = use_studio,
         priority = 1000,
         config = function()
             require("catppuccin").setup({
@@ -45,7 +45,7 @@ require("lazy").setup({
                     treesitter = true,
                 },
             })
-            if not use_impasto then
+            if not use_studio then
                 vim.cmd.colorscheme("catppuccin-mocha")
             end
         end,
@@ -198,7 +198,7 @@ require("lazy").setup({
         dependencies = "nvim-tree/nvim-web-devicons",
         opts = {
             options = {
-                theme = use_impasto and "auto" or "catppuccin-nvim",
+                theme = use_studio and "auto" or "catppuccin-nvim",
                 globalstatus = true,
                 component_separators = { left = "│", right = "│" },
                 section_separators = { left = "", right = "" },
