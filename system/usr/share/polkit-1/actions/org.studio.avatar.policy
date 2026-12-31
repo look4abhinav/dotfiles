@@ -11,7 +11,6 @@
  "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
 <policyconfig>
   <vendor>studio</vendor>
-  <vendor_url>https://github.com/look4abhinav/dotfiles</vendor_url>
 
   <!-- The asking user's own picture, as AccountsService lets the active user
        change their own data without a password. -->

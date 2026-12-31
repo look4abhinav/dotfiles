@@ -11,7 +11,6 @@
  "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
 <policyconfig>
   <vendor>studio</vendor>
-  <vendor_url>https://github.com/look4abhinav/dotfiles</vendor_url>
 
   <!-- Listing reads nothing but the asking user's own models, so Settings can
        show them without a prompt. -->

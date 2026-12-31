@@ -2579,7 +2579,6 @@ def build_vesktop_css(colors):
         " * @name studio",
         " * @description The desk's palette, written by theme_manager.py on",
         " *   every palette push. Edits here are lost at the next switch.",
-        " * @author studio",
         " */",
         "",
         # Also on the theme classes: Discord sets .theme-dark on a wrapper div,
