@@ -68,3 +68,6 @@ env/
 *.orig
 *.old
 .bak/
+
+# ── htop runtime history ──────────────────────────────────
+.config/htop/htop_history

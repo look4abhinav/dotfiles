@@ -1,6 +1,38 @@
 -- Autocmds
 local augroup = vim.api.nvim_create_augroup("Config", { clear = true })
 
+-- Save modified file buffers on focus loss without overriding forced discards
+vim.api.nvim_create_autocmd("FocusLost", {
+    group = augroup,
+    callback = function()
+        if
+            vim.bo.buftype == ""
+            and vim.bo.modifiable
+            and vim.bo.modified
+            and not vim.bo.readonly
+            and vim.fn.expand("%") ~= ""
+        then
+            vim.cmd("silent update")
+        end
+    end,
+})
+
+-- Highlight yanked text briefly
+vim.api.nvim_create_autocmd("TextYankPost", {
+    group = augroup,
+    callback = function()
+        vim.hl.on_yank({ timeout = 150 })
+    end,
+})
+
+-- Keep splits balanced after terminal resize
+vim.api.nvim_create_autocmd("VimResized", {
+    group = augroup,
+    callback = function()
+        vim.cmd("tabdo wincmd =")
+    end,
+})
+
 -- Terminal buffers: hide line numbers
 vim.api.nvim_create_autocmd("TermOpen", {
     group = augroup,

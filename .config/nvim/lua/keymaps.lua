@@ -12,8 +12,9 @@ vim.keymap.set("n", "<leader>f", function()
 end, { desc = "Format buffer" })
 
 vim.keymap.set("n", "<leader>q", vim.cmd.q, { desc = "Close window" })
-vim.keymap.set("n", "<leader>x", ":confirm bdelete<CR>", { silent = true, desc = "Close buffer" })
-vim.keymap.set("n", "<leader>e", ":NvimTreeToggle<CR>", { silent = true, desc = "Toggle file tree" })
+vim.keymap.set("n", "<leader>x", function()
+    Snacks.bufdelete()
+end, { desc = "Close buffer" })
 
 -- Buffer navigation (Ctrl+Tab keeps <Tab>/<C-i> jumplist free)
 vim.keymap.set("n", "<C-Tab>", ":BufferLineCycleNext<CR>", { silent = true, desc = "Next buffer" })
@@ -21,6 +22,10 @@ vim.keymap.set("n", "<C-S-Tab>", ":BufferLineCyclePrev<CR>", { silent = true, de
 
 -- Run Python file with uv (<leader>R avoids clash with <leader>rn rename)
 vim.keymap.set("n", "<leader>R", function()
+    if vim.bo.filetype ~= "python" then
+        vim.notify("Current buffer is not a Python file", vim.log.levels.WARN)
+        return
+    end
     local file = vim.fn.expand("%")
     if file == "" then
         vim.notify("No file to run", vim.log.levels.WARN)

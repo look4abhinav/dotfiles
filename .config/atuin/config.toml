@@ -1,0 +1,7 @@
+# Local-only Atuin configuration (no cloud account or automatic sync).
+auto_sync = false
+update_check = false
+style = "compact"
+inline_height = 20
+show_preview = true
+enter_accept = false

@@ -7,6 +7,10 @@
 # │                                                                          │
 # ╰──────────────────────────────────────────────────────────────────────────╯
 
+[mgr]
+show_hidden = true
+sort_dir_first = true
+
 # ── OPENING ─────────────────────────────────────────────────────────────────
 
 # prepend_rules run before yazi's defaults, so these win over xdg-open without
