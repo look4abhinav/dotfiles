@@ -15,7 +15,7 @@ Item {
 
     readonly property bool active: root.shownPanel !== ""
     readonly property real cardWidth: {
-        if (root.shownPanel === "session") return 388
+        if (root.shownPanel === "session") return 396
         if (root.shownPanel === "network" || root.shownPanel === "bluetooth") return 364
         return 368
     }

@@ -7,7 +7,7 @@ import Quickshell
 import Quickshell.Io
 import Quickshell.Services.Greetd
 import Quickshell.Services.UPower
-import Quickshell.Wayland
+import QtQuick.Window
 
 ShellRoot {
     id: root
@@ -192,20 +192,12 @@ ShellRoot {
         Quickshell.execDetached(["systemctl", action])
     }
 
-    Variants {
-        model: Quickshell.screens
-
-        PanelWindow {
+    Window {
             id: win
-            required property var modelData
-            screen: win.modelData
-
-            anchors { top: true; bottom: true; left: true; right: true }
-            exclusionMode: ExclusionMode.Ignore
+            visible: true
+            visibility: Window.FullScreen
+            title: "Greeter"
             color: root.bgBottom
-            WlrLayershell.layer: WlrLayer.Overlay
-            WlrLayershell.keyboardFocus: WlrKeyboardFocus.Exclusive
-            WlrLayershell.namespace: "gunmetal-greeter"
 
             SystemClock {
                 id: clock
@@ -847,5 +839,4 @@ ShellRoot {
                 }
             }
         }
-    }
 }

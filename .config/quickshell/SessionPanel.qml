@@ -58,8 +58,9 @@ Row {
                 hoverEnabled: true
                 cursorShape: Qt.PointingHandCursor
                 onClicked: {
+                    const run = tile.modelData.run
                     root.closed()
-                    modelData.run()
+                    if (run) run()
                 }
             }
         }

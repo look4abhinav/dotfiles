@@ -12,7 +12,7 @@ terminal-height: "92%"
     top = 44%
     width = 36%
     height = 20%
-    item_font = "JetBrains Mono Medium 20"
+    item_font = "JetBrains Mono Regular 20"
     item_color = "#7e8490"
     selected_item_color = "#f0f2f5"
     item_height = 56
@@ -26,7 +26,7 @@ terminal-height: "92%"
 + progress_bar {
     id = "__timeout__"
     left = 35%
-    top = 61.8%
+    top = 62%
     width = 30%
     height = 4
     bar_style = "progress_frame_*.png"
@@ -37,7 +37,7 @@ terminal-height: "92%"
 + label {
     id = "__timeout__"
     left = 35%
-    top = 63.4%
+    top = 64%
     width = 30%
     align = "center"
     text = "Booting in %d s"
