@@ -157,6 +157,7 @@ hl.bind("XF86AudioPrev", hl.dsp.exec_cmd("playerctl previous"), { locked = true 
 -- Session, shell, and utilities
 hl.bind(mod .. " + Space", hl.dsp.global("quickshell:launcher"), { description = "Toggle launcher" })
 hl.bind(mod .. " + V", hl.dsp.global("quickshell:clipboard"), { description = "Toggle clipboard history" })
+hl.bind(mod .. " + W", hl.dsp.global("quickshell:wallpapers"), { description = "Toggle wallpaper picker" })
 hl.bind(mod .. " + SHIFT + S", hl.dsp.global("quickshell:capture"), { description = "Open screenshot overlay" })
 hl.bind("Print", hl.dsp.global("quickshell:capture"), { description = "Open screenshot overlay" })
 hl.bind(mod .. " + SHIFT + C", hl.dsp.global("quickshell:picker"), { description = "Pick color" })

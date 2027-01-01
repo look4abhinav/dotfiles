@@ -10,6 +10,7 @@ singleton Network    1.0 Network.qml
 singleton LockState  1.0 LockState.qml
 singleton Clipboard  1.0 Clipboard.qml
 singleton Capture    1.0 Capture.qml
+singleton Wallpapers 1.0 Wallpapers.qml
 
 Bar              1.0 Bar.qml
 Island           1.0 Island.qml
@@ -35,3 +36,4 @@ Launcher         1.0 Launcher.qml
 ClipboardOverlay 1.0 ClipboardOverlay.qml
 CaptureOverlay   1.0 CaptureOverlay.qml
 Lock             1.0 Lock.qml
+WallpaperOverlay 1.0 WallpaperOverlay.qml

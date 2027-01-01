@@ -17,6 +17,25 @@ Rectangle {
     readonly property bool showMediaHover: root.hoverExpanded && Media.available
     readonly property var notif: Notifs.current
     readonly property var notifButtons: Notifs.buttonsOf(root.notif)
+    readonly property var notifBadge: {
+        const n = root.notif
+        if (!n) return null
+        if (Notifs.critical)
+            return { glyph: "󰀦", color: Theme.bad, ring: true }
+        if (n.appName === "HyperVoice") {
+            const s = (n.summary || "").toLowerCase()
+            if (s.startsWith("recording"))
+                return { glyph: "󰍬", color: Theme.bad, ring: true }
+            if (s.startsWith("transcrib"))
+                return { glyph: "󱑽", color: Theme.accent, ring: true }
+            if (s.startsWith("enhanc"))
+                return { glyph: "󰙴", color: Theme.yellow, ring: true }
+            if (s.startsWith("done"))
+                return { glyph: "󰄬", color: Theme.good, ring: true }
+            return { glyph: "󰍬", color: Theme.accent, ring: true }
+        }
+        return null
+    }
     readonly property var locale: Qt.locale()
 
     SystemClock {
@@ -216,19 +235,21 @@ Rectangle {
 
             ClippingRectangle {
                 id: notifAvatar
+                readonly property bool hasCustomImage: !root.notifBadge && Boolean(root.notif && root.notif.image)
                 width: 40
                 height: 40
                 radius: 20
                 anchors.left: parent.left
                 anchors.verticalCenter: parent.verticalCenter
                 color: Theme.hover
-                border.width: Notifs.critical ? 2 : 0
-                border.color: Theme.bad
+                border.width: root.notifBadge && root.notifBadge.ring ? 2 : 0
+                border.color: root.notifBadge ? root.notifBadge.color : Theme.bad
+                Behavior on border.color { ColorAnimation { duration: Theme.durationFast } }
 
                 Image {
                     anchors.fill: parent
-                    visible: status === Image.Ready
-                    source: root.notif && root.notif.image ? root.notif.image : ""
+                    visible: notifAvatar.hasCustomImage && status === Image.Ready
+                    source: notifAvatar.hasCustomImage ? root.notif.image : ""
                     fillMode: Image.PreserveAspectCrop
                     sourceSize.width: 80
                     sourceSize.height: 80
@@ -236,11 +257,12 @@ Rectangle {
 
                 Text {
                     anchors.centerIn: parent
-                    visible: !(root.notif && root.notif.image)
-                    text: Notifs.critical ? "󰀦" : "󰂚"
+                    visible: !notifAvatar.hasCustomImage
+                    text: root.notifBadge ? root.notifBadge.glyph : "󰂚"
                     font.family: Theme.fontMono
                     font.pixelSize: 18
-                    color: Notifs.critical ? Theme.bad : Theme.accent
+                    color: root.notifBadge ? root.notifBadge.color : Theme.accent
+                    Behavior on color { ColorAnimation { duration: Theme.durationFast } }
                 }
             }
 

@@ -1,5 +1,6 @@
 import QtQuick
 import Quickshell
+import Quickshell.Io
 import Quickshell.Wayland
 
 PanelWindow {
@@ -8,11 +9,22 @@ PanelWindow {
     property bool open: false
     property string query: ""
     property int selected: 0
+    property string sortMode: "recent"
+    property var usage: ({})
 
     signal actionRequested(string action)
 
+    readonly property string storePath: `${Theme.stateDir}/launcher.json`
+    readonly property var sortModes: ["recent", "frequent", "name"]
+    readonly property var sortLabels: ({
+        "recent": "Recent",
+        "frequent": "Most used",
+        "name": "A-Z"
+    })
+
     readonly property var quickActions: [
         { kind: "action", id: "clipboard", name: "Clipboard history", keywords: "clipboard paste copy history", icon: "󰅍" },
+        { kind: "action", id: "wallpapers", name: "Wallpapers", keywords: "wallpaper background image awww", icon: "󰸉" },
         { kind: "action", id: "captureRegion", name: "Screenshot: Region", keywords: "screenshot capture region snip", icon: "󰩭" },
         { kind: "action", id: "captureWindow", name: "Screenshot: Window", keywords: "screenshot capture window", icon: "󰖯" },
         { kind: "action", id: "captureScreen", name: "Screenshot: Full screen", keywords: "screenshot capture screen monitor", icon: "󰹑" },
@@ -20,6 +32,67 @@ PanelWindow {
         { kind: "action", id: "captureText", name: "Screenshot: Copy text (OCR)", keywords: "screenshot ocr text tesseract read", icon: "󰗊" },
         { kind: "action", id: "picker", name: "Color picker", keywords: "color colour picker hex hyprpicker", icon: "󰈊" }
     ]
+
+    function appKey(entry: var): string {
+        return entry ? (entry.id || entry.name || "") : ""
+    }
+
+    function compareApps(a: var, b: var): int {
+        const ua = root.usage[root.appKey(a)]
+        const ub = root.usage[root.appKey(b)]
+        const la = ua ? (ua.last || 0) : 0
+        const lb = ub ? (ub.last || 0) : 0
+        const ca = ua ? (ua.count || 0) : 0
+        const cb = ub ? (ub.count || 0) : 0
+
+        if (root.sortMode === "recent") {
+            if (lb !== la) return lb - la
+            if (cb !== ca) return cb - ca
+        } else if (root.sortMode === "frequent") {
+            if (cb !== ca) return cb - ca
+            if (lb !== la) return lb - la
+        }
+        return (a.name || "").localeCompare(b.name || "")
+    }
+
+    function loadState(raw: string): void {
+        try {
+            const parsed = JSON.parse(raw)
+            if (parsed && typeof parsed === "object") {
+                if (root.sortModes.indexOf(parsed.sort) >= 0)
+                    root.sortMode = parsed.sort
+                if (parsed.usage && typeof parsed.usage === "object")
+                    root.usage = parsed.usage
+            }
+        } catch (err) {
+            root.usage = ({})
+        }
+    }
+
+    function persistState(): void {
+        storeFile.setText(JSON.stringify({ sort: root.sortMode, usage: root.usage }))
+    }
+
+    function recordLaunch(entry: var): void {
+        const key = root.appKey(entry)
+        if (!key) return
+        const prev = root.usage[key]
+        const next = Object.assign({}, root.usage)
+        next[key] = {
+            count: (prev ? (prev.count || 0) : 0) + 1,
+            last: Date.now()
+        }
+        root.usage = next
+        root.persistState()
+    }
+
+    function cycleSort(): void {
+        const idx = root.sortModes.indexOf(root.sortMode)
+        root.sortMode = root.sortModes[(idx + 1) % root.sortModes.length]
+        root.selected = 0
+        root.persistState()
+        input.forceActiveFocus()
+    }
 
     readonly property var results: {
         const q = root.query.trim().toLowerCase()
@@ -31,9 +104,19 @@ PanelWindow {
             ? all
             : all.filter(e => (e.name || "").toLowerCase().includes(q)
                 || (e.comment || "").toLowerCase().includes(q)))
-            .sort((a, b) => (a.name || "").localeCompare(b.name || ""))
+            .slice()
+            .sort((a, b) => root.compareApps(a, b))
             .map(e => ({ kind: "app", name: e.name || "", icon: "󰀻", entry: e }))
         return actions.concat(apps).slice(0, 8)
+    }
+
+    FileView {
+        id: storeFile
+        path: root.storePath
+        blockWrites: true
+        printErrors: false
+        onLoaded: root.loadState(text())
+        onLoadFailed: root.usage = ({})
     }
 
     onOpenChanged: {
@@ -52,14 +135,23 @@ PanelWindow {
     WlrLayershell.keyboardFocus: WlrKeyboardFocus.Exclusive
     WlrLayershell.namespace: "lean-launcher"
 
+    Shortcut {
+        sequences: ["Ctrl+S"]
+        context: Qt.WindowShortcut
+        enabled: root.open
+        onActivated: root.cycleSort()
+    }
+
     function launchSelected(): void {
         const item = root.results[root.selected]
         if (!item) return
         root.open = false
-        if (item.kind === "action")
+        if (item.kind === "action") {
             root.actionRequested(item.id)
-        else if (item.entry)
+        } else if (item.entry) {
+            root.recordLaunch(item.entry)
             item.entry.execute()
+        }
     }
 
     MouseArea {
@@ -97,9 +189,12 @@ PanelWindow {
 
                 TextInput {
                     id: input
-                    anchors.fill: parent
+                    anchors.left: parent.left
+                    anchors.right: sortPill.left
+                    anchors.top: parent.top
+                    anchors.bottom: parent.bottom
                     anchors.leftMargin: 14
-                    anchors.rightMargin: 14
+                    anchors.rightMargin: 8
                     verticalAlignment: Text.AlignVCenter
                     font.family: Theme.fontFamily
                     font.pixelSize: Theme.fontLarge
@@ -125,6 +220,50 @@ PanelWindow {
                     font.family: Theme.fontFamily
                     font.pixelSize: Theme.fontLarge
                     color: Theme.muted
+                }
+
+                Rectangle {
+                    id: sortPill
+                    anchors.right: parent.right
+                    anchors.rightMargin: 7
+                    anchors.verticalCenter: parent.verticalCenter
+                    height: 26
+                    width: sortRow.implicitWidth + 16
+                    radius: 8
+                    color: sortMouse.containsMouse ? Theme.rowHover : Theme.surface
+                    border.width: 1
+                    border.color: sortMouse.containsMouse ? Theme.accent : Theme.rim
+
+                    Row {
+                        id: sortRow
+                        anchors.centerIn: parent
+                        spacing: 5
+
+                        Text {
+                            text: "󰒺"
+                            font.family: Theme.fontMono
+                            font.pixelSize: 11
+                            color: Theme.accent
+                            anchors.verticalCenter: parent.verticalCenter
+                        }
+
+                        Text {
+                            text: root.sortLabels[root.sortMode] || "Recent"
+                            font.family: Theme.fontFamily
+                            font.pixelSize: Theme.fontLabel
+                            font.weight: Font.Medium
+                            color: sortMouse.containsMouse ? Theme.text : Theme.muted
+                            anchors.verticalCenter: parent.verticalCenter
+                        }
+                    }
+
+                    MouseArea {
+                        id: sortMouse
+                        anchors.fill: parent
+                        hoverEnabled: true
+                        cursorShape: Qt.PointingHandCursor
+                        onClicked: root.cycleSort()
+                    }
                 }
             }
 

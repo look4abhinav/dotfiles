@@ -30,6 +30,7 @@ ShellRoot {
     function closeAll(except: string): void {
         if (except !== "launcher") launcherOverlay.open = false
         if (except !== "clipboard") clipboardOverlay.open = false
+        if (except !== "wallpapers") wallpaperOverlay.open = false
         if (except !== "capture") Capture.cancel()
         if (except !== "bar") {
             const b = root.activeBar()
@@ -48,6 +49,12 @@ ShellRoot {
         clipboardOverlay.open = next
     }
 
+    function toggleWallpapers(): void {
+        const next = !wallpaperOverlay.open
+        root.closeAll("wallpapers")
+        wallpaperOverlay.open = next
+    }
+
     function toggleLauncher(): void {
         const next = !launcherOverlay.open
         root.closeAll("launcher")
@@ -61,7 +68,7 @@ ShellRoot {
 
     function pickColor(): void {
         const b = root.activeBar()
-        const hadOpen = launcherOverlay.open || clipboardOverlay.open || Capture.open || (b !== null && b.openPanel !== "")
+        const hadOpen = launcherOverlay.open || clipboardOverlay.open || wallpaperOverlay.open || Capture.open || (b !== null && b.openPanel !== "")
         root.closeAll("")
         Capture.pickColor(hadOpen)
     }
@@ -83,6 +90,13 @@ ShellRoot {
     Connections {
         target: Clipboard
         function onCopied(icon, label): void {
+            root.broadcastOsd(icon, label, 1, Theme.accent)
+        }
+    }
+
+    Connections {
+        target: Wallpapers
+        function onApplied(icon, label): void {
             root.broadcastOsd(icon, label, 1, Theme.accent)
         }
     }
@@ -111,6 +125,7 @@ ShellRoot {
         id: launcherOverlay
         onActionRequested: action => {
             if (action === "clipboard") root.toggleClipboard()
+            else if (action === "wallpapers") root.toggleWallpapers()
             else if (action === "captureRegion") root.startCapture("region", "save")
             else if (action === "captureWindow") root.startCapture("window", "save")
             else if (action === "captureScreen") root.startCapture("screen", "save")
@@ -120,6 +135,7 @@ ShellRoot {
         }
     }
     ClipboardOverlay { id: clipboardOverlay }
+    WallpaperOverlay { id: wallpaperOverlay }
     Lock {}
 
     GlobalShortcut {
@@ -132,6 +148,12 @@ ShellRoot {
         name: "clipboard"
         description: "Toggle clipboard history"
         onPressed: root.toggleClipboard()
+    }
+
+    GlobalShortcut {
+        name: "wallpapers"
+        description: "Toggle wallpaper picker"
+        onPressed: root.toggleWallpapers()
     }
 
     GlobalShortcut {
@@ -255,6 +277,7 @@ ShellRoot {
         function lock(): void { root.closeAll(""); LockState.lock() }
         function launcher(): void { root.toggleLauncher() }
         function clipboard(): void { root.toggleClipboard() }
+        function wallpapers(): void { root.toggleWallpapers() }
         function capture(): void { root.startCapture("", "") }
         function captureScreen(): void { root.startCapture("screen", "save") }
         function picker(): void { root.pickColor() }
