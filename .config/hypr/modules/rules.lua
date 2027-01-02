@@ -32,3 +32,11 @@ hl.window_rule({
     match = { class = "^(google-chrome|chrome-.*|discord|code)$" },
     scroll_touchpad = 0.19,
 })
+
+hl.layer_rule({
+    name = "lean-bar-glass",
+    match = { namespace = "^lean-bar$" },
+    blur = true,
+    ignore_alpha = 0.35,
+    xray = false,
+})

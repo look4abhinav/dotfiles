@@ -87,7 +87,7 @@ Item {
             anchors.rightMargin: -6
             anchors.bottomMargin: -14
             radius: Theme.islandRadius + 6
-            color: Qt.rgba(0, 0, 0, 0.22)
+            color: Qt.rgba(0, 0, 0, 0.12)
         }
 
         Rectangle {
@@ -97,16 +97,16 @@ Item {
             anchors.rightMargin: -2
             anchors.bottomMargin: -6
             radius: Theme.islandRadius + 2
-            color: Qt.rgba(0, 0, 0, 0.34)
+            color: Qt.rgba(0, 0, 0, 0.16)
         }
 
         Rectangle {
             id: card
             anchors.fill: parent
             radius: Theme.islandRadius
-            color: Qt.rgba(0.055, 0.06, 0.08, 0.95)
+            color: Qt.rgba(Theme.surface.r, Theme.surface.g, Theme.surface.b, 0.62)
             border.width: 1
-            border.color: Qt.rgba(1, 1, 1, 0.12)
+            border.color: Qt.rgba(1, 1, 1, 0.15)
             clip: true
 
             Rectangle {
@@ -115,7 +115,7 @@ Item {
                 anchors.top: parent.top
                 height: 44
                 gradient: Gradient {
-                    GradientStop { position: 0.0; color: Qt.rgba(1, 1, 1, 0.055) }
+                    GradientStop { position: 0.0; color: Qt.rgba(1, 1, 1, 0.09) }
                     GradientStop { position: 1.0; color: Qt.rgba(1, 1, 1, 0.0) }
                 }
             }

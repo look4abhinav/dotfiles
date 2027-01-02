@@ -90,13 +90,28 @@ Rectangle {
     topRightRadius: 0
     bottomLeftRadius: Theme.islandRadius
     bottomRightRadius: Theme.islandRadius
-    color: Theme.island
+    color: Qt.rgba(Theme.surface.r, Theme.surface.g, Theme.surface.b, 0.52)
     border.width: root.expanded || root.osdActive ? 1 : 0
-    border.color: root.showingNotif && Notifs.critical ? Theme.bad : Theme.rim
+    border.color: root.showingNotif && Notifs.critical ? Theme.bad : Qt.rgba(1, 1, 1, 0.16)
     clip: true
 
     Behavior on width { NumberAnimation { duration: Theme.durationMedium; easing.type: Easing.OutCubic } }
     Behavior on height { NumberAnimation { duration: Theme.durationMedium; easing.type: Easing.OutCubic } }
+
+    Rectangle {
+        anchors.fill: parent
+        anchors.margins: root.border.width
+        anchors.topMargin: 0
+        topLeftRadius: 0
+        topRightRadius: 0
+        bottomLeftRadius: Math.max(0, Theme.islandRadius - root.border.width)
+        bottomRightRadius: Math.max(0, Theme.islandRadius - root.border.width)
+        gradient: Gradient {
+            GradientStop { position: 0.0; color: Qt.rgba(1, 1, 1, 0.0) }
+            GradientStop { position: 0.5; color: Qt.rgba(1, 1, 1, 0.04) }
+            GradientStop { position: 1.0; color: Qt.rgba(1, 1, 1, 0.11) }
+        }
+    }
 
     HoverHandler { id: hover }
 

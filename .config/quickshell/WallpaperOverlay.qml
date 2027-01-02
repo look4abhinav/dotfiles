@@ -455,7 +455,7 @@ PanelWindow {
 
             Item {
                 width: parent.width
-                height: parent.height - 118
+                height: parent.height - 158
 
                 Text {
                     visible: !Wallpapers.loading && root.filtered.length === 0
@@ -707,6 +707,111 @@ PanelWindow {
                         onPressed: mouse => seek(mouse.y)
                         onPositionChanged: mouse => {
                             if (pressed) seek(mouse.y)
+                        }
+                    }
+                }
+            }
+
+            Item {
+                width: parent.width
+                height: 28
+
+                Row {
+                    id: themeLabelRow
+                    anchors.left: parent.left
+                    anchors.verticalCenter: parent.verticalCenter
+                    spacing: 6
+
+                    Text {
+                        text: "󰏘"
+                        font.family: Theme.fontMono
+                        font.pixelSize: 13
+                        color: Theme.accent
+                        anchors.verticalCenter: parent.verticalCenter
+                    }
+
+                    Text {
+                        text: "Theme"
+                        font.family: Theme.fontFamily
+                        font.pixelSize: Theme.fontSmall
+                        font.weight: Font.Medium
+                        color: Theme.muted
+                        anchors.verticalCenter: parent.verticalCenter
+                    }
+                }
+
+                Flickable {
+                    id: themeBar
+                    anchors.left: themeLabelRow.right
+                    anchors.leftMargin: 12
+                    anchors.right: parent.right
+                    anchors.verticalCenter: parent.verticalCenter
+                    height: 28
+                    contentWidth: themeRow.implicitWidth
+                    contentHeight: height
+                    clip: true
+                    interactive: contentWidth > width
+                    boundsBehavior: Flickable.StopAtBounds
+
+                    Row {
+                        id: themeRow
+                        spacing: 6
+                        height: parent.height
+
+                        Repeater {
+                            model: Theme.listPalettes()
+
+                            Rectangle {
+                                id: themeChip
+                                required property string modelData
+                                readonly property var palette: Theme.palettes[themeChip.modelData]
+                                readonly property bool active: Theme.paletteId === themeChip.modelData
+                                height: 26
+                                width: themeChipContent.implicitWidth + 18
+                                radius: 13
+                                anchors.verticalCenter: parent.verticalCenter
+                                color: themeChip.active
+                                    ? Theme.accent
+                                    : (themeMouse.containsMouse ? Theme.rowHover : Theme.rowFill)
+                                border.width: themeChip.active ? 0 : 1
+                                border.color: themeMouse.containsMouse ? themeChip.palette.accent : Theme.rim
+
+                                Row {
+                                    id: themeChipContent
+                                    anchors.centerIn: parent
+                                    spacing: 6
+
+                                    Rectangle {
+                                        width: 9
+                                        height: 9
+                                        radius: 5
+                                        anchors.verticalCenter: parent.verticalCenter
+                                        color: themeChip.active ? Theme.accentText : themeChip.palette.accent
+                                        border.width: themeChip.active ? 0 : 1
+                                        border.color: Qt.rgba(1, 1, 1, 0.22)
+                                    }
+
+                                    Text {
+                                        text: themeChip.palette.name
+                                        font.family: Theme.fontFamily
+                                        font.pixelSize: Theme.fontSmall
+                                        font.weight: themeChip.active ? Font.DemiBold : Font.Normal
+                                        color: themeChip.active ? Theme.accentText : Theme.text
+                                        anchors.verticalCenter: parent.verticalCenter
+                                    }
+                                }
+
+                                MouseArea {
+                                    id: themeMouse
+                                    anchors.fill: parent
+                                    hoverEnabled: true
+                                    cursorShape: Qt.PointingHandCursor
+                                    onClicked: {
+                                        Theme.setPalette(themeChip.modelData)
+                                        searchInput.forceActiveFocus()
+                                    }
+                                }
+                            }
                         }
                     }
                 }

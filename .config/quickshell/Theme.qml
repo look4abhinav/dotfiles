@@ -22,13 +22,6 @@ QtObject {
             surface: "#14141f", hover: "#232334", border: "#313244",
             red: "#f38ba8", green: "#a6e3a1", yellow: "#f9e2af"
         },
-        "catppuccin-latte": {
-            name: "Catppuccin Latte",
-            accent: "#1e66f5", accentText: "#eff1f5",
-            text: "#4c4f69", muted: "#6c6f85",
-            surface: "#eff1f5", hover: "#dce0e8", border: "#bcc0cc",
-            red: "#d20f39", green: "#40a02b", yellow: "#df8e1d"
-        },
         "rose-pine": {
             name: "Rose Pine",
             accent: "#ebbcba", accentText: "#191724",
