@@ -95,7 +95,7 @@ QtObject {
 
     function setPercent(pct: int, notify: bool): void {
         if (!root.available) return
-        const clamped = Math.max(5, Math.min(100, pct))
+        const clamped = Math.max(1, Math.min(100, pct))
         if (!notify)
             root._lastPct = clamped
         root.raw = Math.round(root.maximum * clamped / 100)
@@ -106,7 +106,15 @@ QtObject {
         }
     }
 
-    function step(delta: int): void { root.setPercent(root.percent + delta, true) }
+    function step(delta: int): void {
+        if (delta === 0) return
+        let target
+        if (delta > 0)
+            target = root.percent < 5 ? 5 : (Math.floor(root.percent / 5) + 1) * 5
+        else
+            target = root.percent <= 5 ? 1 : Math.max(5, Math.ceil(root.percent / 5) * 5 - 5)
+        root.setPercent(target, true)
+    }
 
     function toggleNightLight(): void {
         if (root.sunsetAvailable)
